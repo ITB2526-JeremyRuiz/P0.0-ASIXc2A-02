@@ -406,6 +406,8 @@ Conservado detenido como referencia del diseño inicial (ver sección 1).
 
 ### 5.3. Flujos de tráfico principales
 
+> **Limitación de rutas:** la Opción DHCP 121 mostrada distribuye ruta hacia DMZ (`10.10.10.0/24`), pero no hacia Intranet (`10.10.20.0/24`). No afirmar que los clientes tienen acceso directo a la Intranet sin añadir y probar esa ruta. El acceso a MySQL debe restringirse a los orígenes autorizados.
+
 > **Limitación de rutas documentada:** la configuración DHCP Opción 121 mostrada entrega ruta a la DMZ (`10.10.10.0/24`) pero no a la Intranet (`10.10.20.0/24`). No afirméis que los clientes llegan directamente a la Intranet salvo que se haya añadido y probado esa ruta. El acceso a MySQL debe permanecer restringido y la conectividad web hacia B-NCC debe comprobarse con la ruta/firewall aplicados.
 
 | Origen | Destino | Mecanismo |
