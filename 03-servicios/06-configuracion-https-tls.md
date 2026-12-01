@@ -12,7 +12,7 @@ En la arquitectura del proyecto, el portal **Educación Barcelona (`educacion.lo
 | :--- | :--- |
 | **Servidor Web** | `WEB-NCC` (`10.10.10.20/24` · DMZ `vmbr1`) |
 | **Virtual Host Activo** | `/etc/nginx/sites-available/default` |
-| **Socket Backend PHP** | `unix:/run/php/php8.3-fpm.sock` |
+| **Socket Backend PHP** | `unix:/run/php/php-FPM.sock (sustituir por el socket real comprobado)` |
 | **Certificado Público** | `/etc/nginx/ssl/educacion.local.crt` (X.509 v3, validez 365 días) |
 | **Clave Privada** | `/etc/nginx/ssl/educacion.local.key` (RSA 2048 bits, permisos `600`) |
 | **Extensiones SAN** | `DNS:educacion.local`, `DNS:www.educacion.local`, `DNS:web-ncc`, `IP:10.10.10.20`, `IP:10.2.169.223` |
@@ -45,7 +45,7 @@ openssl x509 -in /etc/nginx/ssl/educacion.local.crt -noout -subject -dates -ext 
 
 ## 3. Configuración del Virtual Host Nginx (`/etc/nginx/sites-available/default`)
 
-Se configuraron dos bloques `server` en Nginx: el primero escucha en el puerto `80` y fuerza una redirección permanente (`301`) hacia `https://`, mientras que el segundo sirve la aplicación PHP 8.3-FPM cifrada en el puerto `443` incorporando cabeceras de endurecimiento (`X-Frame-Options` y `X-Content-Type-Options`):
+Se configuraron dos bloques `server` en Nginx: el primero escucha en el puerto `80` y fuerza una redirección permanente (`301`) hacia `https://`, mientras que el segundo sirve la aplicación PHP-FPM (versión a confirmar en el servidor) cifrada en el puerto `443` incorporando cabeceras de endurecimiento (`X-Frame-Options` y `X-Content-Type-Options`):
 
 ```nginx
 # 1. Redirección permanente de HTTP (80) a HTTPS (443)
@@ -80,7 +80,7 @@ server {
 
     location ~ \.php$ {
         include fastcgi_params;
-        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        fastcgi_pass unix:/run/php/php-FPM.sock; # sustituir por el socket real # sustituir por el socket real
         fastcgi_index index.php;
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
     }

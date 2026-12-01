@@ -333,7 +333,7 @@ Como resultado de la revisión, el equipo toma nota de las observaciones para in
 
 Para facilitar las tareas de evaluación, auditoría y administración transversal en todos los sistemas operativos, servicios y contenedores del proyecto, se ha estandarizado la cuenta administrativa obligatoria:
 * **Usuario:** `bchecker`
-* **Contraseña de auditoría:** `bchecker121`
+* **Contraseña:** definida localmente; no incluirla en Git ni en documentación
 * **Ámbito de aplicación:**
   * **Sistemas Linux (Hosts/LXC):** Cuenta local con shell `/bin/bash` y pertenencia al grupo `sudo`.
   * **Servidor FTP (`F-NCC`):** Usuario autenticado en ProFTPD con directorio raíz `/home/bchecker`.
@@ -343,7 +343,7 @@ Para facilitar las tareas de evaluación, auditoría y administración transvers
 ```bash
 # Creación del usuario estándar de administración en nodos Linux
 useradd -m -s /bin/bash bchecker
-echo "bchecker:bchecker121" | chpasswd
+echo "bchecker:<contraseña_segura>" | chpasswd  # ejecutar localmente; no almacenar contraseña
 usermod -aG sudo bchecker
 ```
 

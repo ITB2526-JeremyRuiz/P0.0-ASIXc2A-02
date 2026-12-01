@@ -1,4 +1,4 @@
-# 07. Geolocalización Interactiva de Centros Educativos (Leaflet + MySQL)
+# 08. Geolocalización Interactiva de Centros Educativos (Leaflet + MySQL)
 
 ## 1. Arquitectura y Flujo de Datos
 

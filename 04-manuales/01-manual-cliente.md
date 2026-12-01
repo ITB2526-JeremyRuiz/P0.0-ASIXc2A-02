@@ -51,15 +51,15 @@ El servidor Proxmox (`192.168.2.1`) entrega de forma totalmente automática medi
 
 ### 2.2. Acceso Remoto por VPN (IsardVDI)
 Cuando el usuario accede desde su equipo anfitrión mediante la VPN de IsardVDI, el tráfico entra por la interfaz `enp2s0` de Proxmox (`10.2.169.223`), donde el hipervisor redirige automáticamente los puertos web (`80` y `443`) hacia `WEB-NCC` (`10.10.10.20`).
-* **URL de acceso por VPN:** `http://<IP_VPN_PROXMOX>` (ej. `[http://10.2.169.223](http://10.2.169.223)`) o `[http://educacion.local](http://educacion.local)` (si el cliente VPN utiliza `10.2.169.223` como DNS).
+* **URL de acceso por VPN:** `http://<IP_VPN_PROXMOX>` (ej. `[http://10.2.169.223](http://10.2.169.223)`) o `https://educacion.local` (si el cliente VPN resuelve `educacion.local` mediante el DNS del proyecto).
 
 ---
 
-## 3. Guía de Uso del Portal Web (`[http://educacion.local](http://educacion.local)`)
+## 3. Guía de Uso del Portal Web (`https://educacion.local`)
 
 ### 3.1. Inicio de Sesión con Credenciales LDAP
-1. Abrir el navegador e introducir **`[http://educacion.local](http://educacion.local)`**.
-2. En la pantalla de **Autenticación Institucional**, introducir el identificador de usuario (**UID**, por ejemplo `bchecker` o `admin`) y su contraseña.
+1. Abrir el navegador e introducir **`https://educacion.local`**.
+2. En la pantalla de **Autenticación Institucional**, introducir el identificador de usuario (**UID**, por ejemplo un UID autorizado (por ejemplo, `bchecker`)) y su contraseña.
 3. Pulsar **Iniciar Sesión**.
 
 > **Aviso de Seguridad (`ppolicy`):** El sistema admite un máximo de **3 intentos fallidos**. La pantalla indica los intentos restantes tras cada error. Al tercer fallo consecutivo, la cuenta queda **bloqueada automáticamente durante 15 minutos** (o hasta que un administrador la desbloquee).
@@ -77,7 +77,7 @@ Cuando el usuario accede desde su equipo anfitrión mediante la VPN de IsardVDI,
 ### 3.4. Panel de Administración y Desbloqueo (Grupo `admins`)
 Los usuarios pertenecientes al grupo `admins` (distinguidos con la etiqueta amarilla **`Admin`** junto a su nombre):
 * Visualizan un **banner superior** con todas las cuentas LDAP bloqueadas en ese momento y pueden liberarlas al instante pulsando **`Desbloquear`**.
-* Pueden gestionar altas, bajas y grupos desde la interfaz **LAM** en `[http://10.10.10.30/lam](http://10.10.10.30/lam)`.
+* Pueden gestionar altas, bajas y grupos desde la interfaz **LAM** en `http://10.10.10.30/lam` (si HTTP está habilitado).
 
 ---
 
@@ -96,7 +96,7 @@ ftp 10.10.10.10
 
 | Incidencia / Síntoma | Causa Probable | Solución |
 | :--- | :--- | :--- |
-| **El navegador no encuentra `educacion.local`** | El equipo cliente tiene una IP o DNS antiguo en caché. | Ejecutar `ipconfig /renew && ipconfig /flushdns` (Windows) o `sudo resolvectl flush-caches` (Linux) y verificar `nslookup educacion.local` (debe responder `192.168.2.1`). |
+| **El navegador no encuentra `educacion.local`** | El equipo cliente tiene una IP o DNS antiguo en caché. | Ejecutar `ipconfig /renew && ipconfig /flushdns` (Windows) o `sudo resolvectl flush-caches` (Linux) y verificar `nslookup educacion.local` (debe resolver `educacion.local` a `10.10.10.20`). |
 | **La página se queda cargando sin terminar** | Desajuste de MTU en el túnel VPN de IsardVDI o IP VPN renovada tras reiniciar Proxmox. | Verificar `mtu 1446` en el cliente. Si accedes por VPN, entrar mediante `[http://10.2.169.223](http://10.2.169.223)`. |
 | **Mensaje *"Cuenta bloqueada"* al iniciar sesión** | Se han superado los 3 intentos fallidos configurados en OpenLDAP `ppolicy`. | Esperar 15 minutos o solicitar a un usuario `admins` que pulse **Desbloquear** en el portal web. |
 | **El portal carga pero se queda esperando tras pulsar *Iniciar Sesión*** | El servicio LDAP (`10.10.10.30`) o MySQL (`10.10.20.10`) está detenido, o falta la ruta Intranet (`10.10.20.1`). | Avisar al administrador para revisar `pct list` y verificar la interfaz `vmbr1:0` (`10.10.20.1`) en Proxmox. |
