@@ -80,7 +80,7 @@ server {
 
     location ~ \.php$ {
         include fastcgi_params;
-        fastcgi_pass unix:/run/php/php-FPM.sock; # sustituir por el socket real
+        fastcgi_pass unix:/run/php/php-FPM.sock; # sustituir por el socket real # sustituir por el socket real
         fastcgi_index index.php;
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
     }
