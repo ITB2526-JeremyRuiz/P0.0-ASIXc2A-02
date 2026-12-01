@@ -23,7 +23,7 @@ Este documento describe el despliegue, la configuración de red pasiva, la valid
 | **Resolución DNS** | `f-ncc` → `10.10.10.10`, resuelto por `dnsmasq` en `pvexx` |
 | **Motor FTP** | Imagen Docker `delfer/proftpd`, contenedor `ftp_bcn` |
 | **Modo de transferencia** | Pasivo: puerto de control TCP `21` y rango de datos TCP `60000-60010` |
-| **Usuario de auditoría** | `bchecker` (contraseña `bchecker121`, según el estándar del proyecto) |
+| **Usuario de pruebas** | `bchecker` (usar la credencial definida localmente; no publicar contraseñas en el repositorio) |
 | **Persistencia** | Volumen Docker `ftp_data`, montado en `/home/bchecker` |
 
 **Alcance del acceso.** El servicio FTP es accesible desde la red de clientes (`192.168.2.0/24`, mediante la ruta que inyecta la Opción DHCP 121) y desde la propia DMZ. No existe redirección (DNAT) del puerto `21` en `pvexx`: el FTP **no** se publica por la interfaz VPN, que solo redirige los puertos `80` y `443` hacia `WEB-NCC`.
@@ -70,7 +70,7 @@ services:
     restart: always
     environment:
       FTP_USER: bchecker
-      FTP_PASSWORD: bchecker121
+      FTP_PASSWORD: ${FTP_PASSWORD:?Define FTP_PASSWORD en el entorno antes de desplegar}
       PASV_ADDRESS: 10.10.10.10
       PASV_MIN_PORT: 60000
       PASV_MAX_PORT: 60010
@@ -84,7 +84,7 @@ volumes:
   ftp_data:
 ```
 
-**Por qué el modo pasivo.** En el modo pasivo es el cliente quien abre las conexiones de datos hacia el servidor. `PASV_ADDRESS` es la dirección que el servidor anuncia al cliente: debe ser la IP real de `F-NCC` (`10.10.10.10`), alcanzable desde la red de clientes. El rango `60000-60010` limita los puertos que hay que permitir en cualquier cortafuegos intermedio.
+**Por qué el modo pasivo.** En el modo pasivo es el cliente quien abre las conexiones de datos hacia el servidor. `PASV_ADDRESS` debe ser la IP real de `F-NCC` (`10.10.10.10`), alcanzable desde la red de clientes. El rango `60000-60010` limita los puertos que hay que permitir en cualquier cortafuegos intermedio.
 
 ---
 
@@ -115,7 +115,7 @@ ping -c 3 f-ncc
 echo "prueba F-NCC" > datos_prueba.txt
 ftp 10.10.10.10
 # Usuario: bchecker
-# Contraseña: bchecker121
+# La contraseña debe introducirse desde el gestor local de credenciales; no se almacena en este documento.
 # ftp> passive
 # ftp> ls
 # ftp> put datos_prueba.txt
@@ -129,7 +129,7 @@ ftp 10.10.10.10
 
 ## 5. Pruebas del servicio
 
-Las pruebas siguientes deben incorporarse a `02-Redes-y-seguridad/Contingencia-y-pruebas.md`. Cada una se documenta con su evidencia en `evidencias/` (ver ese documento, sección 4).
+Las pruebas se registran en `02-Redes-y-seguridad/02-Contigencia-y-pruebas.md` (nombre actual del fichero; corregir el nombre cuando se renombre). Cada una se documenta con su evidencia en `evidencias/` (ver ese documento, sección 4).
 
 | ID | Prueba | Procedimiento | Resultado esperado | Evidencia | Estado |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -173,6 +173,6 @@ El volumen `ftp_data` forma parte de la copia `vzdump` del contenedor `CT 104`.
 ## 7. Limitaciones Conocidas y Mejoras Previstas
 
 1. **FTP sin cifrar.** El protocolo FTP transmite usuario, contraseña y datos en claro. Es aceptable en una red interna de pruebas, pero no en un entorno real. Mejoras: FTPS (FTP sobre TLS) con certificado, o SFTP sobre SSH. Coincide con la propuesta de certificados para FTP del último MVP.
-2. **Credenciales fijas en `docker-compose.yml`.** `bchecker121` se mantiene porque lo exige el enunciado. Cualquier otra credencial de servicio debe guardarse fuera del repositorio.
+2. **Credenciales fijas en `docker-compose.yml`.** No almacenar credenciales en el repositorio. Definir `FTP_PASSWORD` en un fichero local protegido o gestor de secretos y excluirlo de Git.
 3. **Sin acceso desde la VPN.** El puerto `21` no tiene DNAT en `pvexx`; si se necesitara acceso externo habría que redirigirlo junto con el rango pasivo y ajustar `PASV_ADDRESS`.
 4. **Pruebas sin ejecutar.** Las pruebas FTP-01 a FTP-07 están definidas pero pendientes de ejecución y evidencia.
