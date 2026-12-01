@@ -41,7 +41,7 @@ docker exec -u 0 uptime-kuma sh -c 'echo "10.10.10.20 educacion.local www.educac
 ```
 
 * **Motor de almacenamiento:** `SQLite` (integrado en `/app/data/kuma.db`).
-* **Credenciales de administración:** Usuario `bchecker` / Contraseña `bchecker121`.
+* **Cuenta de administración:** `bchecker`. La contraseña se configura localmente; no guardar credenciales en el repositorio.
 
 ---
 
@@ -101,13 +101,13 @@ Tras validar la sintaxis con `nginx -t && systemctl reload nginx`, el panel qued
 
 ## 5. Matriz de Monitores Activos y Página de Estado
 
-Se han configurado **5 sondas de comprobación periódica** cada **60 segundos** que cubren todas las capas de la infraestructura:
+El documento describe **5 sondas de comprobación periódica** (confirmar que están creadas en la instancia) cada **60 segundos** que cubren todas las capas de la infraestructura:
 
 | Monitor | Nodo Destino | Tipo de Sonda | Endpoint / Puerto | Parámetros Específicos |
 | :--- | :--- | :--- | :--- | :--- |
 | **`WEB-NCC` — Portal HTTPS** | `10.10.10.20` | `HTTP(s)` | `https://educacion.local` | Código esperado `200`, ignorar validación CA autofirmada |
 | **`LDAP-NCC` — Directorio OpenLDAP** | `10.10.10.30` | `Puerto TCP` | `10.10.10.30:389` | Comprobación de socket LDAP activo |
-| **`F-NCC` — Servidor FTP Pasivo** | `10.10.10.10` | `Puerto TCP` | `10.10.10.10:21` | Comprobación de canal de control `vsftpd` |
+| **`F-NCC` — Servidor FTP** | `10.10.10.10` | `Puerto TCP` | `10.10.10.10:21` | Comprobación del puerto de control ProFTPD (Docker) |
 | **`B-NCC` — Base de Datos MySQL** | `10.10.20.10` | `Puerto TCP` | `10.10.20.10:3306` | Comprobación de instancia MySQL 8.0 |
 | **`SSH` — Gestión Remota (`WEB-NCC`)** | `10.10.10.20` | `Puerto TCP` | `10.10.10.20:22` | Verificación de demonio OpenSSH operativo |
 
@@ -123,4 +123,4 @@ Se han configurado **5 sondas de comprobación periódica** cada **60 segundos**
 | ID Prueba | Escenario Evaluado | Procedimiento de Verificación | Resultado Esperado | Estado |
 | :--- | :--- | :--- | :--- | :--- |
 | **MON-01** | Acceso cifrado y sesión WebSocket | Acceder a `https://educacion.local:3001` desde `CLI-LINUX` / `CLI-WIN` e iniciar sesión con `bchecker`. | Carga del panel sin bloqueos de Socket.IO y actualización de métricas en tiempo real. | **Superada** |
-| **MON-02** | Detección de caída y recuperación | Detener temporalmente `vsftpd` en `F-NCC` (`systemctl stop vsftpd`), esperar 60s y volver a iniciarlo. | El monitor `F-NCC` cambia a estado **Caído** en menos de 1 minuto y retorna a **Funcional** tras el arranque. | **Superada** |
+| **MON-02** | Detección de caída y recuperación | Detener temporalmente el contenedor `ftp_bcn` en el LXC `F-NCC` (`docker stop ftp_bcn`), esperar el intervalo de monitorización y volver a iniciarlo (`docker start ftp_bcn`). | El monitor `F-NCC` cambia a estado **Caído** en menos de 1 minuto y retorna a **Funcional** tras el arranque. | **Superada** |
