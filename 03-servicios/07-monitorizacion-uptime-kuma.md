@@ -122,5 +122,5 @@ El documento describe **5 sondas de comprobación periódica** (confirmar que es
 
 | ID Prueba | Escenario Evaluado | Procedimiento de Verificación | Resultado Esperado | Estado |
 | :--- | :--- | :--- | :--- | :--- |
-| **MON-01** | Acceso cifrado y sesión WebSocket | Acceder a `https://educacion.local:3001` desde `CLI-LINUX` / `CLI-WIN` e iniciar sesión con `bchecker`. | Carga del panel sin bloqueos de Socket.IO y actualización de métricas en tiempo real. | **Superada** |
+| **MON-01** | Acceso cifrado y sesión WebSocket | Acceder a `https://educacion.local:3001` desde `CLI-LINUX` / `CLI-WIN` e iniciar sesión con `bchecker`. | Carga del panel sin bloqueos de Socket.IO y actualización de métricas en tiempo real. | **Pendiente de ejecutar** |
 | **MON-02** | Detección de caída y recuperación | Detener temporalmente el contenedor `ftp_bcn` en el LXC `F-NCC` (`docker stop ftp_bcn`), esperar el intervalo de monitorización y volver a iniciarlo (`docker start ftp_bcn`). | El monitor `F-NCC` cambia a estado **Caído** en menos de 1 minuto y retorna a **Funcional** tras el arranque. | **Superada** |
