@@ -19,15 +19,16 @@ Este documento detalla la arquitectura, la instalación, la configuración de **
 | Componente | Tecnología / Versión | Configuración y rol |
 | :--- | :--- | :--- |
 | **Contenedor LXC** | `CT 105` (`WEB-NCC`) | Zona DMZ (`vmbr1`), IP estática `10.10.10.20/24`. |
-| **Servidor web** | Nginx (paquete de la distribución) | Escucha en el puerto `80`, sirve los ficheros estáticos y delega las peticiones `.php` en PHP-FPM mediante el socket Unix `/run/php/php8.2-fpm.sock`. |
+| **Servidor web** | Nginx (paquete de la distribución) | Escucha en el puerto `80` (redirección permanente `301` a HTTPS) y en el `443` (TLS 1.2/1.3). Sirve los ficheros estáticos y delega las peticiones `.php` en PHP-FPM mediante el socket Unix `/run/php/php8.2-fpm.sock`. |
 | **Motor backend** | PHP 8.2-FPM | Extensiones `php-mysql` (incluye `mysqli` y `pdo_mysql`) y `php-ldap`. |
 | **Interfaz (UI)** | Bootstrap 5.3 + Bootstrap Icons 1.10 | Diseño responsivo con tablas adaptativas y ventanas modales. |
-| **Dominio local** | `http://educacion.local` | Resuelto por `dnsmasq` en `pvexx` hacia `10.10.10.20`. |
+| **Mapa de centros** | Leaflet 1.9.4 + OpenStreetMap | Geolocalización de los equipamientos sobre el portal (ver `08-geolocalizacion-mapa-web.md`). |
+| **Dominio local** | `https://educacion.local` | Resuelto por `dnsmasq` en `pvexx` hacia `10.10.10.20`. |
 | **Base de datos** | MySQL 8.0 en `B-NCC` | Conexión a `10.10.20.10:3306` (base `bcn_educacio`, tabla `equipaments`). |
 | **Autenticación** | OpenLDAP en `LDAP-NCC` | Inicio de sesión contra `10.10.10.30:389` (ver sección 4.3). |
 | **Cuenta de administración** | `bchecker` | Usuario local con shell `/bin/bash` y grupo `sudo`, según el estándar del proyecto. |
 
-> <!-- CONFIRMAR: el stack Docker de B-NCC (php_bcn_app, nginx_bcn_web) es la versión inicial/MVP de la aplicación y el portal productivo es el de WEB-NCC. Si es así, dejarlo escrito aquí; si ambos siguen en uso, explicar el papel de cada uno. -->
+> **Nota:** el portal de producción es el de `WEB-NCC`. Los contenedores `php_bcn_app` y `nginx_bcn_web` del stack Docker de `B-NCC` proceden del entorno de pruebas inicial (20 y 21/10) y solo se usan para validar la base de datos de forma independiente (ver `05-configuracion-servidor-BBDD.md`).
 
 ---
 
@@ -62,12 +63,14 @@ Los ficheros de la aplicación se despliegan en `/var/www/html`.
 
 ## 3. Configuración del Virtual Host Nginx
 
-Fichero `/etc/nginx/conf.d/default.conf` (o `sites-available/educacion.local`):
+El servidor atiende en dos puertos: el `80` solo redirige (`301`) hacia HTTPS y el `443` sirve la aplicación cifrada. El fichero activo es `/etc/nginx/sites-available/default`. La configuración completa, con el certificado y las cabeceras de seguridad, está en `06-configuracion-https-tls.md`; aquí se reproduce el bloque que sirve la aplicación PHP:
 
 ```nginx
 server {
-    listen 80;
-    server_name educacion.local www.educacion.local localhost;
+    listen 443 ssl;
+    server_name educacion.local www.educacion.local web-ncc 10.10.10.20 _;
+
+    # ... certificado, protocolos y cabeceras: ver 06-configuracion-https-tls.md
 
     root /var/www/html;
     index index.php index.html;
@@ -301,28 +304,9 @@ bcn_educacio_app/.env
 
 ## 7. Limitaciones Conocidas y Mejoras Previstas
 
-1. **HTTPS no implementado.** El DNAT de `pvexx` redirige también el puerto `443` hacia `WEB-NCC`, pero Nginx solo escucha en el `80`. Con un certificado autofirmado se habilitaría así:
-
-   ```bash
-   openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-       -keyout /etc/ssl/private/educacion.key \
-       -out /etc/ssl/certs/educacion.crt \
-       -subj "/CN=educacion.local"
-   ```
-
-   ```nginx
-   server {
-       listen 443 ssl;
-       server_name educacion.local www.educacion.local;
-       ssl_certificate     /etc/ssl/certs/educacion.crt;
-       ssl_certificate_key /etc/ssl/private/educacion.key;
-       # ... mismo root, index y location que el bloque del puerto 80
-   }
-   ```
-
-   Estado: **pendiente de aplicar y probar**. Con un dominio público, la alternativa es un certificado de Let's Encrypt.
+1. **HTTPS implementado con certificado autofirmado** (ver `06-configuracion-https-tls.md`). Mejoras pendientes: certificado emitido por una CA de confianza (por ejemplo, Let's Encrypt con un dominio público) y cabecera `Strict-Transport-Security`. El cifrado cubre solo el tramo navegador ↔ `WEB-NCC`: el tráfico hacia `LDAP-NCC` y `B-NCC` sigue sin cifrar.
 
 2. **Borrado mediante petición `GET`.** Eliminar con `?id=` hace que cualquier enlace o imagen incrustada pueda provocar un borrado si el usuario tiene sesión. Mejora: usar `POST` con un token anti-CSRF y comprobar el rol del usuario.
-3. **Cabeceras de seguridad HTTP** (`X-Frame-Options`, `X-Content-Type-Options`, `Content-Security-Policy`) sin configurar en Nginx.
+3. **Cabeceras de seguridad HTTP.** `X-Frame-Options` y `X-Content-Type-Options` están configuradas (ver `06-configuracion-https-tls.md`); faltan `Content-Security-Policy` y `Strict-Transport-Security`.
 4. **Contraseñas en el repositorio.** `bchecker121` se mantiene porque lo exige el enunciado. Cualquier otra credencial debe vivir fuera de Git (ver `.env`).
 5. **Propuestas del último MVP** (API REST con rutas CRUD en Flask o Phalcon, certificados y dominio público, honeypot en la DMZ, port knocking en SSH): no implementadas en esta entrega.

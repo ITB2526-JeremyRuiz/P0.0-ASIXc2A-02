@@ -201,7 +201,7 @@ source /etc/network/interfaces.d/*
 
 ### 3.3. Servidor DNS y DHCP (`/etc/dnsmasq.conf`)
 
-El servicio `dnsmasq` escucha en `enp2s0`, `vmbr2` y `vmbr1`, resuelve de forma autoritativa el dominio `educacion.local` y los nombres de host de la infraestructura, y entrega direccionamiento DHCP en `vmbr2` inyectando la ruta hacia `10.10.10.0/24` mediante la **Opción DHCP 121**:
+El servicio `dnsmasq` escucha en `enp2s0`, `vmbr2` y `vmbr1`, resuelve de forma autoritativa el dominio `educacion.local` y los nombres de host de la infraestructura, y entrega direccionamiento DHCP en `vmbr2` inyectando únicamente la ruta hacia `10.10.10.0/24` mediante la **Opción DHCP 121**:
 
 ```ini
 interface=enp2s0
@@ -332,7 +332,7 @@ network:
 
 ### 4.5. Servidor LDAP (`LDAP-NCC` — `10.10.10.30`)
 
-<!-- TODO: añadir aquí el Netplan real de LDAP-NCC (no estaba en el documento original). -->
+<!-- Pendiente de validar y añadir la configuración Netplan real de LDAP-NCC. No se publica una configuración inventada; completar esta sección con la salida/configuración comprobada del contenedor. -->
 
 ---
 
@@ -405,6 +405,10 @@ network:
 Conservado detenido como referencia del diseño inicial (ver sección 1).
 
 ### 5.3. Flujos de tráfico principales
+
+> **Limitación de rutas:** la Opción DHCP 121 mostrada distribuye ruta hacia DMZ (`10.10.10.0/24`), pero no hacia Intranet (`10.10.20.0/24`). No afirmar que los clientes tienen acceso directo a la Intranet sin añadir y probar esa ruta. El acceso a MySQL debe restringirse a los orígenes autorizados.
+
+> **Limitación de rutas documentada:** la configuración DHCP Opción 121 mostrada entrega ruta a la DMZ (`10.10.10.0/24`) pero no a la Intranet (`10.10.20.0/24`). No afirméis que los clientes llegan directamente a la Intranet salvo que se haya añadido y probado esa ruta. El acceso a MySQL debe permanecer restringido y la conectividad web hacia B-NCC debe comprobarse con la ruta/firewall aplicados.
 
 | Origen | Destino | Mecanismo |
 |---|---|---|

@@ -46,8 +46,8 @@ El backlog se definió el **07/10/2026 con 15 tareas** (una por cada requisito d
 | Sprint | Periodo | Objetivos y tareas ejecutadas | Entregable / evidencia | Estado |
 | :--- | :--- | :--- | :--- | :--- |
 | **Sprint 1** | 07/10 – 21/10/2026 | • Despliegue de Proxmox (`pvexx`), clientes Windows y Ubuntu y repositorio GitHub (07/10).<br>• Migración a la plataforma «Isard Nuvulet» (13/10).<br>• **Entorno de pruebas** con Docker: MySQL, generador CSV → SQL, PHP y Nginx, con una web CRUD funcional (20 y 21/10). | Diario: sesiones 07/10 a 21/10 | **Completado** |
-| **Sprint 2** | 28/10 – 10/11/2026 | • Retrospectiva del sprint 1 y documentación en GitHub (28/10 y 03/11).<br>• Red de tres zonas: DMZ, Intranet y NAT.<br>• Creación de contenedores y servicios (04/11).<br>• Diagnóstico del filtro *Anti-MAC Spoofing* de IsardVDI y migración del enrutamiento, NAT, DNS y DHCP a Proxmox (10/11). | [01-arquitectura-red.md](../02-Redes-y-seguridad/01-arquitectura-red.md)<br>[02-configuracion-servidor-ftp.md](../03-servicios/02-configuracion-servidor-ftp.md)<br>[configuracion-servidor-BBDD.md](../03-servicios/configuracion-servidor-BBDD.md) | **En curso** a fecha de la última captura (10/11) |
-| **Sprint 3** | desde el 17/11/2026 | • Servidor de directorio `LDAP-NCC` (OpenLDAP, `ppolicy`, LAM) y login en el portal.<br>• Servidor web final `WEB-NCC` con portal CRUD.<br>• Manual de cliente, plan PRL, contingencia y juego de pruebas. | [03-configuracion-ldap.md](../03-servicios/03-configuracion-ldap.md)<br>[01-configuracion-servidor-web.md](../03-servicios/01-configuracion-servidor-web.md)<br>[manual-cliente.md](../04-manuales/manual-cliente.md)<br>[PRL.md](../04-manuales/05-Normativa-PRL/PRL.md)<br>[Contingencia-y-pruebas.md](../02-Redes-y-seguridad/Contingencia-y-pruebas.md) | Documentado. **Pendiente de reflejar en ProofHub** (ver 1.4) |
+| **Sprint 2** | 28/10 – 18/11/2026 | • Retrospectiva del sprint 1 y documentación en GitHub (28/10 y 03/11).<br>• Red de tres zonas: DMZ, Intranet y NAT.<br>• Creación de contenedores y servicios (04/11).<br>• Diagnóstico del filtro *Anti-MAC Spoofing* de IsardVDI y migración del enrutamiento, NAT, DNS y DHCP a Proxmox (10/11). | [01-arquitectura-red.md](../02-Redes-y-seguridad/01-arquitectura-red.md)<br>[02-configuracion-servidor-ftp.md](../03-servicios/02-configuracion-servidor-ftp.md)<br>[05-configuracion-servidor-BBDD.md](../03-servicios/05-configuracion-servidor-BBDD.md) | **Completado** tras la revisión del 18/11/2026 |
+| **Sprint 3** | posterior al cierre del Sprint 2 | • Servidor de directorio `LDAP-NCC` (OpenLDAP, `ppolicy`, LAM) y login en el portal.<br>• Servidor web final `WEB-NCC` con portal CRUD.<br>• Manual de cliente, plan PRL, contingencia y juego de pruebas. | [03-configuracion-ldap.md](../03-servicios/03-configuracion-ldap.md)<br>[01-configuracion-servidor-web.md](../03-servicios/01-configuracion-servidor-web.md)<br>[01-manual-cliente.md](../04-manuales/01-manual-cliente.md)<br>[01-PRL.md](../05-Normativa-PRL/01-PRL.md)<br>[02-Contigencia-y-pruebas.md](../02-Redes-y-seguridad/02-Contigencia-y-pruebas.md) | Documentado. **Pendiente de reflejar en ProofHub** (ver 1.4) |
 
 **Retrospectiva del sprint 1 (28/10/2026).** El equipo constató que se había priorizado el despliegue de Proxmox y de los servicios sobre la documentación. Decisión: dedicar las sesiones siguientes a documentar todo en GitHub, con carpetas por apartado e imágenes, y mantener esa práctica en los sprints 2 y 3.
 
@@ -63,9 +63,9 @@ Estado según la **última captura disponible (10/11/2026)**. Las tarjetas marca
 | Creación de repositorio GitHub | 1 | — | Finalizada | Este repositorio |
 | ★ Migración a Nuvulet | 1 | 14 Oct | Finalizada | [Diario, 13/10](#16-diario-de-seguimiento-con-capturas-de-proofhub) |
 | ★ Entorno de pruebas | 1 | — | Finalizada | [Diario, 20 y 21/10](#16-diario-de-seguimiento-con-capturas-de-proofhub) |
-| ★ Creación y configuración de Docker | 1 | 20 Oct | Finalizada | [configuracion-servidor-BBDD.md](../03-servicios/configuracion-servidor-BBDD.md) |
-| Creación de la base de datos MySQL (`B-NCC`) | 1 | 20 Oct | Finalizada | [configuracion-servidor-BBDD.md](../03-servicios/configuracion-servidor-BBDD.md) |
-| ★ Creación de generador (traducción de CSV a SQL) | 1 | 20 Oct | Finalizada | [configuracion-servidor-BBDD.md](../03-servicios/configuracion-servidor-BBDD.md) |
+| ★ Creación y configuración de Docker | 1 | 20 Oct | Finalizada | [05-configuracion-servidor-BBDD.md](../03-servicios/05-configuracion-servidor-BBDD.md) |
+| Creación de la base de datos MySQL (`B-NCC`) | 1 | 20 Oct | Finalizada | [05-configuracion-servidor-BBDD.md](../03-servicios/05-configuracion-servidor-BBDD.md) |
+| ★ Creación de generador (traducción de CSV a SQL) | 1 | 20 Oct | Finalizada | [05-configuracion-servidor-BBDD.md](../03-servicios/05-configuracion-servidor-BBDD.md) |
 | ★ Desarrollo PHP (`index.php` y HTML de la web) | 1 | 20 Oct | Finalizada | [01-configuracion-servidor-web.md](../03-servicios/01-configuracion-servidor-web.md) |
 | ★ Desplegar un servidor WEB Docker (`W-NCC`) | 1 | 20 Oct | Finalizada | [01-configuracion-servidor-web.md](../03-servicios/01-configuracion-servidor-web.md) |
 | Creación base de la infraestructura de red | 2 | 04 Nov | Finalizada | [01-arquitectura-red.md](../02-Redes-y-seguridad/01-arquitectura-red.md) |
@@ -75,10 +75,10 @@ Estado según la **última captura disponible (10/11/2026)**. Las tarjetas marca
 | Desplegar un servidor DNS (resuelve `R-NCC` y `R`) | 2 | 04 Nov | **Bloqueada** | [01-arquitectura-red.md](../02-Redes-y-seguridad/01-arquitectura-red.md), sección 3.3 |
 | Desplegar un servidor DHCP | 2 | 17 Nov | **Bloqueada** | [01-arquitectura-red.md](../02-Redes-y-seguridad/01-arquitectura-red.md), sección 3.3 |
 | Desplegar un servidor FTP (`F-NCC`) | 2 | 17 Nov | En curso | [02-configuracion-servidor-ftp.md](../03-servicios/02-configuracion-servidor-ftp.md) |
-| Desplegar un servidor SSH | 2 | 17 Nov | En curso | <!-- COMPLETAR: documento del servicio SSH --> |
+| Desplegar un servidor SSH | 2 | 17 Nov | En curso | [04-configuracion-ssh.md](../03-servicios/04-configuracion-ssh.md) |
 | Documentación en Markdown | 2 | 27 Oct | En curso | Todo el repositorio |
 
-**Cambios de estado pendientes de reflejar en ProofHub.** Según la documentación técnica, DNS y DHCP funcionan desde Proxmox (`dnsmasq` en `pvexx`, pruebas AUT-01 y AUT-02 de [Contingencia-y-pruebas.md](../02-Redes-y-seguridad/Contingencia-y-pruebas.md)). Las tarjetas figuraban como **Bloqueadas** el 10/11 y deben actualizarse a su estado real, con un comentario que enlace con la causa y la solución (*Anti-MAC Spoofing*, ver [diario, 10/11](#16-diario-de-seguimiento-con-capturas-de-proofhub)).
+**Cambios de estado pendientes de reflejar en ProofHub.** Según la documentación técnica, DNS y DHCP funcionan desde Proxmox (`dnsmasq` en `pvexx`, pruebas AUT-01 y AUT-02 de [02-Contigencia-y-pruebas.md](../02-Redes-y-seguridad/02-Contigencia-y-pruebas.md)). Las tarjetas figuraban como **Bloqueadas** el 10/11 y deben actualizarse a su estado real, con un comentario que enlace con la causa y la solución (*Anti-MAC Spoofing*, ver [diario, 10/11](#16-diario-de-seguimiento-con-capturas-de-proofhub)).
 
 ### 1.4. Trabajo documentado sin tarjeta propia en ProofHub
 
@@ -88,9 +88,9 @@ Parte del trabajo recogido en el repositorio **no tiene tarjeta en el tablero** 
 | :--- | :--- | :---: | :--- |
 | Servidor web final `WEB-NCC` (Nginx + PHP-FPM en LXC) | [01-configuracion-servidor-web.md](../03-servicios/01-configuracion-servidor-web.md) | _completar_ | Crear tarjeta con la fecha real |
 | Servidor `LDAP-NCC` y autenticación del portal | [03-configuracion-ldap.md](../03-servicios/03-configuracion-ldap.md) | _completar_ | Crear tarjeta con la fecha real |
-| Manual de cliente | [manual-cliente.md](../04-manuales/manual-cliente.md) | _completar_ | Crear tarjeta con la fecha real |
-| Plan de prevención de riesgos laborales | [PRL.md](../04-manuales/05-Normativa-PRL/PRL.md) | _completar_ | Crear tarjeta con la fecha real |
-| Contingencia y juego de pruebas | [Contingencia-y-pruebas.md](../02-Redes-y-seguridad/Contingencia-y-pruebas.md) | _completar_ | Crear tarjeta con la fecha real |
+| Manual de cliente | [01-manual-cliente.md](../04-manuales/01-manual-cliente.md) | _completar_ | Crear tarjeta con la fecha real |
+| Plan de prevención de riesgos laborales | [01-PRL.md](../05-Normativa-PRL/01-PRL.md) | _completar_ | Crear tarjeta con la fecha real |
+| Contingencia y juego de pruebas | [02-Contigencia-y-pruebas.md](../02-Redes-y-seguridad/02-Contigencia-y-pruebas.md) | _completar_ | Crear tarjeta con la fecha real |
 
 Las tarjetas que se creen ahora deben llevar su **fecha de creación real** y un comentario que indique que se registran a posteriori y en qué fechas se ejecutó el trabajo.
 
@@ -109,16 +109,18 @@ Registro sesión por sesión del trabajo de **Ivan y Jeremy**, con la **captura 
 
 | Fecha | Sprint | Resumen | Horas | Evidencia |
 | :--- | :---: | :--- | :---: | :--- |
-| 07/10/2026 | 1 | Lluvia de ideas y reparto de máquinas. Despliegue de Proxmox y de los clientes Windows y Ubuntu. Creación del repositorio GitHub. | _completar_ | [Inicio](../evidencias/proofhub/2026-10-07_inicio.png) · [Fin](../evidencias/proofhub/2026-10-07_fin.png) |
-| 13/10/2026 | 1 | Migración a la plataforma «Isard Nuvulet» y repetición del despliegue. Decisión de crear un entorno de pruebas. | _completar_ | [Tablero](../evidencias/proofhub/2026-10-13_tablero.png) |
-| 14/10/2026 | 1 | Sin avance: charla educativa. | — | [Tablero](../evidencias/proofhub/2026-10-13_tablero.png) |
-| 20/10/2026 | 1 | Entorno de pruebas con Docker: base de datos MySQL, generador CSV → SQL y configuración de Docker. | _completar_ | [Inicio](../evidencias/proofhub/2026-10-20_inicio.png) · [Fin](../evidencias/proofhub/2026-10-20_fin.png) |
-| 21/10/2026 | 1 | Servidor web y desarrollo de la web de pruebas (CRUD sobre la base de datos). Inicio de la documentación. | _completar_ | [Inicio](../evidencias/proofhub/2026-10-20_fin.png) · [Fin](../evidencias/proofhub/2026-10-21_fin.png) |
-| 28/10/2026 | 2 | Retrospectiva del sprint 1 y organización de la documentación en GitHub. | _completar_ | [Tablero](../evidencias/proofhub/2026-10-28_tablero.png) |
-| 03/11/2026 | 2 | Documentación en GitHub: carpetas por apartado, con imágenes. | _completar_ | [Tablero](../evidencias/proofhub/2026-11-03_tablero.png) |
-| 04/11/2026 | 2 | Creación de los contenedores y de la configuración de cada servidor. | _completar_ | [Inicio](../evidencias/proofhub/2026-11-04_inicio.png) · [Fin](../evidencias/proofhub/2026-11-04_fin.png) |
-| 10/11/2026 | 2 | Diagnóstico del fallo de DHCP en el contenedor router: filtro *Anti-MAC Spoofing* de IsardVDI. | _completar_ | [Inicio](../evidencias/proofhub/2026-11-10_inicio.png) · [Fin](../evidencias/proofhub/2026-11-10_fin.png) |
-| 17/11/2026 | 3 | _Pendiente de redactar._ | _completar_ | _Pendiente_ |
+| 07/10/2026 | 1 | Lluvia de ideas y reparto de máquinas. Despliegue de Proxmox y de los clientes Windows y Ubuntu. Creación del repositorio GitHub. | _completar_ | [Inicio](evidencias/proofhub/2026-10-07_inicio.png) · [Fin](evidencias/proofhub/2026-10-07_fin.png) |
+| 13/10/2026 | 1 | Migración a la plataforma «Isard Nuvulet» y repetición del despliegue. Decisión de crear un entorno de pruebas. | _completar_ | [Tablero](evidencias/proofhub/2026-10-13_tablero.png) |
+| 14/10/2026 | 1 | Sin avance: charla educativa. | — | [Tablero](evidencias/proofhub/2026-10-13_tablero.png) |
+| 20/10/2026 | 1 | Entorno de pruebas con Docker: base de datos MySQL, generador CSV → SQL y configuración de Docker. | _completar_ | [Inicio](evidencias/proofhub/2026-10-20_inicio.png) · [Fin](evidencias/proofhub/2026-10-20_fin.png) |
+| 21/10/2026 | 1 | Servidor web y desarrollo de la web de pruebas (CRUD sobre la base de datos). Inicio de la documentación. | _completar_ | [Inicio](evidencias/proofhub/2026-10-20_fin.png) · [Fin](evidencias/proofhub/2026-10-21_fin.png) |
+| 28/10/2026 | 2 | Retrospectiva del sprint 1 y organización de la documentación en GitHub. | _completar_ | [Tablero](evidencias/proofhub/2026-10-28_tablero.png) |
+| 03/11/2026 | 2 | Documentación en GitHub: carpetas por apartado, con imágenes. | _completar_ | [Tablero](evidencias/proofhub/2026-11-03_tablero.png) |
+| 04/11/2026 | 2 | Creación de los contenedores y de la configuración de cada servidor. | _completar_ | [Inicio](evidencias/proofhub/2026-11-04_inicio.png) · [Fin](evidencias/proofhub/2026-11-04_fin.png) |
+| 10/11/2026 | 2 | Diagnóstico del fallo de DHCP en el contenedor router: filtro *Anti-MAC Spoofing* de IsardVDI. | _completar_ | [Inicio](evidencias/proofhub/2026-11-10_inicio.png) · [Fin](evidencias/proofhub/2026-11-10_fin.png) |
+| 17/11/2026 | 2 | Configuración y documentación del servicio LDAP. | _completar_ | Captura recibida; pendiente de subir a GitHub |
+| 18/11/2026 | 2 | Revisión y cierre del segundo sprint; feedback del profesor a partir de la rúbrica. | _completar_ | Rúbrica SP2 (documento entregado) |
+| 24/11/2026 | 3 | Continuación de la documentación técnica en Markdown, especialmente los servicios y la organización del repositorio. | _completar_ | Sin captura de ProofHub recibida |
 
 **Registro diario**
 
@@ -134,11 +136,11 @@ Registro sesión por sesión del trabajo de **Ivan y Jeremy**, con la **captura 
 
 *Inicio:*
 
-![Tablero ProofHub - Inicio](../evidencias/proofhub/2026-10-07_inicio.png)
+![Tablero ProofHub - Inicio](evidencias/proofhub/2026-10-07_inicio.png)
 
 *Fin:*
 
-![Tablero ProofHub - Fin](../evidencias/proofhub/2026-10-07_fin.png)
+![Tablero ProofHub - Fin](evidencias/proofhub/2026-10-07_fin.png)
 
 
 #### 13/10/2026 · Sprint 1
@@ -153,7 +155,7 @@ Registro sesión por sesión del trabajo de **Ivan y Jeremy**, con la **captura 
 
 *Tablero:*
 
-![Tablero ProofHub - Tablero](../evidencias/proofhub/2026-10-13_tablero.png)
+![Tablero ProofHub - Tablero](evidencias/proofhub/2026-10-13_tablero.png)
 
 *El tablero no cambia entre el inicio y el fin de la jornada.*
 
@@ -168,7 +170,7 @@ El objetivo era desplegar el entorno de pruebas en un contenedor, pero una **cha
 
 *Tablero:*
 
-![Tablero ProofHub - Tablero](../evidencias/proofhub/2026-10-13_tablero.png)
+![Tablero ProofHub - Tablero](evidencias/proofhub/2026-10-13_tablero.png)
 
 
 #### 20/10/2026 · Sprint 1
@@ -185,11 +187,11 @@ El objetivo era desplegar el entorno de pruebas en un contenedor, pero una **cha
 
 *Inicio:*
 
-![Tablero ProofHub - Inicio](../evidencias/proofhub/2026-10-20_inicio.png)
+![Tablero ProofHub - Inicio](evidencias/proofhub/2026-10-20_inicio.png)
 
 *Fin:*
 
-![Tablero ProofHub - Fin](../evidencias/proofhub/2026-10-20_fin.png)
+![Tablero ProofHub - Fin](evidencias/proofhub/2026-10-20_fin.png)
 
 
 #### 21/10/2026 · Sprint 1
@@ -204,11 +206,11 @@ El objetivo era desplegar el entorno de pruebas en un contenedor, pero una **cha
 
 *Inicio:*
 
-![Tablero ProofHub - Inicio](../evidencias/proofhub/2026-10-20_fin.png)
+![Tablero ProofHub - Inicio](evidencias/proofhub/2026-10-20_fin.png)
 
 *Fin:*
 
-![Tablero ProofHub - Fin](../evidencias/proofhub/2026-10-21_fin.png)
+![Tablero ProofHub - Fin](evidencias/proofhub/2026-10-21_fin.png)
 
 
 #### 28/10/2026 · Sprint 2
@@ -223,7 +225,7 @@ El objetivo era desplegar el entorno de pruebas en un contenedor, pero una **cha
 
 *Tablero:*
 
-![Tablero ProofHub - Tablero](../evidencias/proofhub/2026-10-28_tablero.png)
+![Tablero ProofHub - Tablero](evidencias/proofhub/2026-10-28_tablero.png)
 
 
 #### 03/11/2026 · Sprint 2
@@ -238,7 +240,7 @@ El objetivo era desplegar el entorno de pruebas en un contenedor, pero una **cha
 
 *Tablero:*
 
-![Tablero ProofHub - Tablero](../evidencias/proofhub/2026-11-03_tablero.png)
+![Tablero ProofHub - Tablero](evidencias/proofhub/2026-11-03_tablero.png)
 
 
 #### 04/11/2026 · Sprint 2
@@ -255,11 +257,11 @@ El objetivo era desplegar el entorno de pruebas en un contenedor, pero una **cha
 
 *Inicio:*
 
-![Tablero ProofHub - Inicio](../evidencias/proofhub/2026-11-04_inicio.png)
+![Tablero ProofHub - Inicio](evidencias/proofhub/2026-11-04_inicio.png)
 
 *Fin:*
 
-![Tablero ProofHub - Fin](../evidencias/proofhub/2026-11-04_fin.png)
+![Tablero ProofHub - Fin](evidencias/proofhub/2026-11-04_fin.png)
 
 
 #### 10/11/2026 · Sprint 2
@@ -276,18 +278,44 @@ El objetivo era desplegar el entorno de pruebas en un contenedor, pero una **cha
 
 *Inicio:*
 
-![Tablero ProofHub - Inicio](../evidencias/proofhub/2026-11-10_inicio.png)
+![Tablero ProofHub - Inicio](evidencias/proofhub/2026-11-10_inicio.png)
 
 *Fin:*
 
-![Tablero ProofHub - Fin](../evidencias/proofhub/2026-11-10_fin.png)
+![Tablero ProofHub - Fin](evidencias/proofhub/2026-11-10_fin.png)
 
 
-#### 17/11/2026 · Sprint 3
+#### 17/11/2026 · Sprint 2
 
-<!-- COMPLETAR con lo realmente hecho ese día y adjuntar la captura del tablero. -->
+**Inicio.** El objetivo de la sesión es continuar con la puesta en marcha de los servicios pendientes y avanzar especialmente en el servicio de directorio LDAP. Se toma como referencia la configuración prevista para centralizar la autenticación de los usuarios del entorno.
 
-_Entrada pendiente de redactar._
+**Fin.** Se trabaja en el despliegue y configuración de **LDAP-NCC**, siguiendo la documentación técnica del servicio que se recoge en [03-configuracion-ldap.md](../03-servicios/03-configuracion-ldap.md). El trabajo del día se centra en dejar preparado el servicio de directorio y documentar su configuración para poder integrarlo con el portal web.
+
+**Tablero ProofHub.** La captura de la jornada muestra **18 tareas finalizadas**, **2 en curso** y **2 bloqueadas**. Entre las tareas en curso aparecen *Documentación en Markdown* y *Servicio LDAP*. Las tareas *Desplegar un servidor DNS* y *Desplegar un servidor DHCP* continúan en la columna de bloqueadas. El tablero también refleja como finalizadas, entre otras, las tareas de despliegue de SSH, FTP y creación de NAT.
+
+**Evidencia.** La captura de ProofHub de esta jornada se ha recibido y queda pendiente de incorporarla como archivo en `evidencias/proofhub/`.
+
+
+#### 18/11/2026 · Revisión y cierre del Sprint 2
+
+**Inicio.** La sesión se dedica a revisar el trabajo realizado durante el segundo sprint y comprobar su correspondencia con los criterios de evaluación. El objetivo es presentar el estado del proyecto, revisar los resultados y detectar qué apartados necesitan mejoras antes de continuar.
+
+**Fin.** Después de la revisión, el profesor Sergi indica que todavía hay aspectos que deben mejorarse según la rúbrica del Sprint 2. La devolución sirve para identificar tareas de mejora, especialmente en la profundidad del análisis y la justificación técnica, el seguimiento y las evidencias del trabajo, y la calidad y adaptación de la documentación técnica y de cliente. La rúbrica distingue estos aspectos dentro de RA1, RA2 y RA3, e incluye también la aplicación de tecnologías, la planificación, la ejecución de pruebas y las competencias de trabajo.
+
+Como resultado de la revisión, el equipo toma nota de las observaciones para incorporarlas a la documentación y reforzar los apartados que no alcanzan todavía el nivel esperado. La rúbrica entregada por el profesor se utiliza como referencia para orientar estas correcciones.
+
+**Evidencia.** Rúbrica de evaluación del Sprint 2 entregada por el profesor (documento de referencia; no es una captura de ProofHub).
+
+
+#### 24/11/2026 · Documentación del proyecto
+
+**Inicio.** El objetivo de la sesión es continuar con la documentación técnica en Markdown dentro del repositorio de GitHub. Se prioriza ordenar la información de los servicios que forman parte de la infraestructura y dejar una estructura clara que permita localizar las configuraciones y los procedimientos realizados.
+
+**Fin.** Se continúa ampliando y organizando la documentación de los servicios del proyecto. Se trabaja sobre los apartados técnicos del repositorio, manteniendo la separación por servicios y relacionando la documentación con la arquitectura general. Esta tarea da continuidad a la decisión tomada en la retrospectiva del primer sprint: mantener en GitHub un registro centralizado y estructurado del trabajo realizado.
+
+**Resultado de la jornada.** La documentación de servicios queda organizada en archivos Markdown independientes dentro de `03-servicios/`, junto con el resto de apartados del proyecto. Se seguirá completando y revisando la información técnica a medida que se validen los servicios y sus configuraciones.
+
+**Evidencia.** No se ha recibido una captura de ProofHub correspondiente a esta jornada.
 
 ### 1.7. Incidencias y decisiones relevantes
 
@@ -305,7 +333,7 @@ _Entrada pendiente de redactar._
 
 Para facilitar las tareas de evaluación, auditoría y administración transversal en todos los sistemas operativos, servicios y contenedores del proyecto, se ha estandarizado la cuenta administrativa obligatoria:
 * **Usuario:** `bchecker`
-* **Contraseña de auditoría:** `bchecker121`
+* **Contraseña:** definida localmente; no incluirla en Git ni en documentación
 * **Ámbito de aplicación:**
   * **Sistemas Linux (Hosts/LXC):** Cuenta local con shell `/bin/bash` y pertenencia al grupo `sudo`.
   * **Servidor FTP (`F-NCC`):** Usuario autenticado en ProFTPD con directorio raíz `/home/bchecker`.
@@ -315,7 +343,7 @@ Para facilitar las tareas de evaluación, auditoría y administración transvers
 ```bash
 # Creación del usuario estándar de administración en nodos Linux
 useradd -m -s /bin/bash bchecker
-echo "bchecker:bchecker121" | chpasswd
+echo "bchecker:<contraseña_segura>" | chpasswd  # ejecutar localmente; no almacenar contraseña
 usermod -aG sudo bchecker
 ```
 
