@@ -9,7 +9,7 @@ Este documento recoge la validación integral de la infraestructura desplegada s
 | ID Contenedor | Hostname | Rol / Servicio | Entorno de Ejecución | IP / Red | Puertos Expuestos |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **CT 103** | `LDAP-NCC` | Directorio Centralizado (`slapd` + `ppolicy`) | LXC Nativo | `10.10.20.30` (Intranet) | `389/tcp` |
-| **CT 104** | `Servidor-FTP` | Transferencia de Archivos (`ftp_bcn`) | LXC + Docker (`fauria/vsftpd`) | `10.10.10.40` (DMZ) | `21/tcp`, `21000-21010/tcp` |
+| **CT 104** | `Servidor-FTP` | Transferencia de Archivos (`ftp_bcn`) | LXC + Docker (`fauria/vsftpd`) | `10.10.10.10` (DMZ) | `21/tcp`, `21000-21010/tcp` |
 | **CT 105** | `WEB-NCC` | Servidor Web y Portal (`nginx` + `php8.3-fpm`) | LXC Nativo | `10.10.10.20` (DMZ) | `80/tcp`, `443/tcp` |
 | **CT 106** | `B-NCC` | Base de Datos (`mysql_bcn_db`) + Monitorización (`uptime-kuma`) | LXC + Docker Compose | `10.10.20.10` (Intranet) | `3306/tcp`, `3001/tcp` |
 
