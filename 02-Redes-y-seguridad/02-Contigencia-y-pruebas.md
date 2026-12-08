@@ -47,8 +47,8 @@ Este documento recoge la validación integral de la infraestructura desplegada s
 | **CON-01** | Disponibilidad de servicios web | Verificación de `nginx` y `php8.3-fpm` en `105 (WEB-NCC)` mediante petición local `curl`. | Servicio activo sin errores 502 y respuesta inmediata. | Respuesta HTTPS `200 OK` en `0,0079 s`. | **OK** | `evidencias/03_web_nginx_php_y_conexion_mysql.png` |
 | **CON-02** | Persistencia del volumen de MySQL | Consulta de verificación sobre `bcn_educacio.equipaments` en el contenedor `mysql_bcn_db` (`106`). | Persistencia total de los datos almacenados en el volumen Docker. | Base de datos operativa con los **`2.710`** registros intactos. | **OK** | `evidencias/05_bbdd_carga_datos_2710_registros.png` |
 | **CON-03** | Eliminación de conflicto de puertos en FTP | Deshabilitación del demonio nativo residual (`systemctl disable --now vsftpd`) en `104`. | Ausencia de colisión en puerto `21/tcp` frente al contenedor `ftp_bcn`. | Contenedor `ftp_bcn` (`fauria/vsftpd`) operando en exclusiva en `:21` y `:21000-21010`. | **OK** | `evidencias/07_ftp_contenedor_docker_activo.png` |
-| **CON-04** | Backup completo de contenedor (`vzdump`) | Generación de snapshot comprimido `zstd` (`vzdump 104 --mode snapshot --compress zstd`) desde `pvexx`. | Archivo de respaldo íntegro almacenado en almacenamiento local de Proxmox. | Backup `vzdump-lxc-104-2026_12_08-19_18_44.tar.zst` (**`623 MB`**) generado en `18 s`. | **OK** | `evidencias/17_backup_y_restore_contenedor_lxc_2.png` |
-| **CON-05** | Restauración completa de contenedor LXC | Restauración del archivo snapshot con `pct restore 104 ... --storage local-lvm --force` y arranque. | Restauración funcional completa del contenedor y arranque posterior. | Restauración completada en **`14,674 s`** (`455 MiB/s`) con estado final `status: running`. | **OK** | `evidencias/17_backup_y_restore_contenedor_lxc2_2.png` |
+| **CON-04** | Backup completo de contenedor (`vzdump`) | Generación de snapshot comprimido `zstd` (`vzdump 104 --mode snapshot --compress zstd`) desde `pvexx`. | Archivo de respaldo íntegro almacenado en almacenamiento local de Proxmox. | Backup `vzdump-lxc-104-2026_12_08-19_18_44.tar.zst` (**`623 MB`**) generado en `18 s`. | **OK** | `evidencias/17_backup_y_restore_contenedor_lxc.png` |
+| **CON-05** | Restauración completa de contenedor LXC | Restauración del archivo snapshot con `pct restore 104 ... --storage local-lvm --force` y arranque. | Restauración funcional completa del contenedor y arranque posterior. | Restauración completada en **`14,674 s`** (`455 MiB/s`) con estado final `status: running`. | **OK** | `evidencias/17_backup_y_restore_contenedor_lxc2.png` |
 | **CON-06** | Restauración de base de datos desde dump SQL | Importación de `/root/db/backup_bcn_2026-12-08.sql` (`449 KB`) en `mysql_bcn_db`. | Recuperación íntegra de esquema y registros tras corrupción lógica. | Importación completada en **`0,500 s` (`500 ms`)** verificando **`2.710`** registros. | **OK** | `evidencias/12_backup_y_restore_bbdd_mysql.png` |
 
 ---
@@ -144,10 +144,10 @@ Este documento recoge la validación integral de la infraestructura desplegada s
 ![Copia de seguridad y restauración lógica de MySQL](evidencias/12_backup_y_restore_bbdd_mysql.png)
 *Figura 16: Generación de volcado `mysqldump` (`449 KB`) y restauración verificada en `0,500 s` manteniendo los `2.710` registros.*
 
-![Creación de copia snapshot vzdump del contenedor 104](evidencias/17_backup_y_restore_contenedor_lxc_2.png)
+![Creación de copia snapshot vzdump del contenedor 104](evidencias/17_backup_y_restore_contenedor_lxc.png)
 *Figura 17: Ejecución de `vzdump 104 --mode snapshot --compress zstd` generando un respaldo de `623 MB` en `18 s`.*
 
-![Restauración completa del contenedor LXC 104](evidencias/17_backup_y_restore_contenedor_lxc2_2.png)
+![Restauración completa del contenedor LXC 104](evidencias/17_backup_y_restore_contenedor_lxc2.png)
 *Figura 18: Restauración mediante `pct restore` sobre `local-lvm` en `14,674 s` y arranque posterior en estado `running`.*
 
 ![Panel operativo de Uptime Kuma](evidencias/18_monitorizacion_uptime_kuma_operativo.png)
