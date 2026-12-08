@@ -61,7 +61,7 @@ Este documento recoge la validación integral de la infraestructura desplegada s
 | **MON-02** | Sondeo de servicios internos (BBDD y LDAP) | Comprobación TCP periódica cada 60 s contra `10.10.20.10:3306` y `10.10.20.30:389`. | Disponibilidad sostenida del `100 %` y latencia mínima en servicios backend. | `BBDD-NCC` y `LDAP-NCC` al `100 %` en estado **Funcional** con ping `< 1 ms`. | **OK** | `evidencias/18_monitorizacion_uptime_kuma_operativo.png` |
 | **MON-03** | Auditoría de cuentas bloqueadas en panel Admin | Inicio de sesión como `admin` en el portal web tras bloquear una cuenta LDAP. | Detección visual de cuentas bloqueadas y opción de desbloqueo inmediato. | Banner de alerta mostrando `Cuentas LDAP bloqueadas actualmente: bchecker [Desbloquear]`. | **OK** | `evidencias/10_app_admin_alerta_usuario_bloqueado.png` |
 | **MON-04** | Restablecimiento de acceso tras desbloqueo | Ejecución del desbloqueo desde el panel administrativo y nuevo login con `bchecker`. | Reactivación inmediata de la cuenta en el directorio LDAP y acceso al portal. | Acceso concedido a `bchecker` con rol `Admin` y visualización de los `2.710` equipamientos. | **OK** | `evidencias/11_app_login_tras_desbloqueo_bchecker.png` |
-| **MON-05** | Trazabilidad de tráfico entre puentes virtuales | Captura de paquetes con `tcpdump -ni any host 10.10.10.20 -c 15` en el nodo `pvexx`. | Confirmación de enrutamiento de paquetes entre `vmbr1`, `veth10511` y `vmbr2`. | Flujo bidireccional verificado sin pérdida de paquetes entre interfaces virtuales. | **OK** | `evidencias/02_proxmox_tcpdump_enrutamiento.jpg` |
+| **MON-05** | Trazabilidad de tráfico entre puentes virtuales | Captura de paquetes con `tcpdump -ni any host 10.10.10.20 -c 15` en el nodo `pvexx`. | Confirmación de enrutamiento de paquetes entre `vmbr1`, `veth10511` y `vmbr2`. | Flujo bidireccional verificado sin pérdida de paquetes entre interfaces virtuales. | **OK** | `evidencias/02_proxmox_tcpdump_enrutamiento.png` |
 
 ---
 
@@ -96,7 +96,7 @@ Este documento recoge la validación integral de la infraestructura desplegada s
 ![Configuración de rutas y DNS en cliente Ubuntu](evidencias/01_cliente_rutas_y_dns.png)
 *Figura 1: Tabla de rutas hacia la subred `10.10.10.0/24` y servidor DNS `192.168.2.1` en el equipo cliente.*
 
-![Trazabilidad de tráfico con tcpdump en Proxmox](evidencias/02_proxmox_tcpdump_enrutamiento.jpg)
+![Trazabilidad de tráfico con tcpdump en Proxmox](evidencias/02_proxmox_tcpdump_enrutamiento.png)
 *Figura 2: Captura de paquetes en el nodo `pvexx` evidenciando el enrutamiento entre `vmbr1`, `veth10511` y `vmbr2`.*
 
 ![Contenedores activos y reglas DNAT en Proxmox](evidencias/13_proxmox_contenedores_y_dnat.png)
