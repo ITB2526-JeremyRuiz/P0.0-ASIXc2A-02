@@ -34,7 +34,6 @@ Este repositorio reúne la documentación técnica, de red, de servicios, normat
 
 ### 5. `05-Normativa-PRL/` — Prevención de Riesgos Laborales
 - [PRL de oficina y puesto de trabajo](05-Normativa-PRL/01-PRL.md) — Ergonomía, iluminación, orden/cableado y evidencias en puesto de trabajo.
-- *(Añadir aquí el enlace al documento independiente de riesgos técnicos de infraestructura si está guardado dentro de `05-Normativa-PRL/`).*
 
 ---
 
@@ -42,12 +41,12 @@ Este repositorio reúne la documentación técnica, de red, de servicios, normat
 
 | Nodo / Servicio | Función | Segmento | Dirección IP | Puertos / Servicios |
 |---|---|---|---|---|
-| `pvexx` (Proxmox VE) | Hipervisor, router, NAT, DNS y DHCP (`dnsmasq`) | `vmbr0`, `enp2s0` (VPN), `vmbr1` (DMZ), `vmbr1:0` (Intranet), `vmbr2` (Clientes) | Gateways `10.10.10.1`, `10.10.20.1`, `192.168.2.1` | DNS `53`, DHCP `67`, DNAT web `80`/`443` |
-| `Servidor-FTP` (`CT 104`) | Transferencia de archivos | DMZ | `10.10.10.10/24` | TCP `21`, rango pasivo `21000–21010` |
-| `WEB-NCC` (`CT 105`) | Portal CRUD Nginx / PHP-FPM | DMZ | `10.10.10.20/24` | TCP `80`, `443` |
-| `LDAP-NCC` (`CT 103`) | OpenLDAP y LAM | Red interna / servicios | `10.10.10.30/24` *(confirmar según despliegue)* | TCP `389`, LAM |
-| `B-NCC` (`CT 106`) | MySQL 8.0 y Uptime Kuma | Intranet | `10.10.20.10/24` | TCP `3306`, Kuma `3001` |
-| Clientes Linux / Windows | Equipos de prueba y operación | Red de clientes | DHCP `192.168.2.50–192.168.2.150` | DNS, HTTP/HTTPS, FTP y servicios autorizados |
+| `pvexx` (Proxmox VE) | Hipervisor, router, NAT, DNS y DHCP (`dnsmasq`) | `vmbr0`, `enp2s0` (MTU 1446), `vmbr1`, `vmbr2` (MTU 1446) | `10.2.169.223/16` (`enp2s0`), `192.168.122.201/22` (`vmbr0`), gateways `10.10.10.1/24`, `10.10.20.1/24` (`vmbr1`) y `192.168.2.1/24` (`vmbr2`) | DNS `53`, DHCP `67`, DNAT web `80`/`443` |
+| `Servidor-FTP` (`CT 104`) | Transferencia de archivos | DMZ (`10.10.10.0/24`) | `10.10.10.10/24` | TCP `21`, pasivo `21000–21010` |
+| `WEB-NCC` (`CT 105`) | Portal CRUD Nginx / PHP-FPM | DMZ (`10.10.10.0/24`) / `eth0` (`192.168.122.0/22`) | `10.10.10.20/24` (`eth1`), `192.168.122.224/22` (`eth0`) | TCP `80`, `443` |
+| `LDAP-NCC` (`CT 103`) | OpenLDAP y LAM | DMZ (`10.10.10.0/24`) / `eth0` (`192.168.120.0/22`) | `10.10.10.30/24` (`eth1`), `192.168.123.1/22` (`eth0`) | TCP `389`, LAM |
+| `B-NCC` (`CT 106`) | MySQL 8.0 y Uptime Kuma | Intranet (`10.10.20.0/24`) | `10.10.20.10/24` | TCP `3306`, Kuma `3001` |
+| Clientes Linux / Windows | Equipos de prueba y operación | Red de clientes (`192.168.2.0/24`) | DHCP `192.168.2.50–192.168.2.150` | DNS, HTTP/HTTPS, FTP y servicios autorizados |
 
 ### Criterios de segmentación y seguridad
 - **Aislamiento de base de datos:** El acceso a MySQL (`3306`) en `B-NCC` queda restringido a los orígenes autorizados (principalmente `WEB-NCC`), sin exposición directa a los clientes.
