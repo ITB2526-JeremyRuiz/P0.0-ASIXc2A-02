@@ -133,17 +133,17 @@ ftp 10.10.10.40
 
 ## 5. Validación y pruebas del servicio
 
-Todas las pruebas funcionales, de persistencia, contingencia y seguridad del servicio FTP han sido ejecutadas y documentadas con sus correspondientes evidencias gráficas en `02-Redes-y-seguridad/02-Contigencia-y-pruebas.md`:
+Todas las pruebas funcionales, de persistencia, contingencia y seguridad del servicio FTP han sido ejecutadas y documentadas con sus correspondientes evidencias gráficas en `../02-Redes-y-seguridad/02-Contigencia-y-pruebas.md`:
 
 | ID | Prueba | Procedimiento / Verificación | Resultado Obtenido | Evidencia | Estado |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **AUT-02** | Persistencia del contenedor Docker | Política `restart: unless-stopped` en `ftp_bcn` tras reinicio del LXC `104`. | Contenedor `ftp_bcn` levantado automáticamente (`Up`). | `07_ftp_contenedor_docker_activo.png` | **OK** |
-| **CON-03** | Eliminación de conflicto de puertos | Deshabilitación de `vsftpd` nativo (`systemctl disable --now vsftpd`). | Contenedor `ftp_bcn` operando en exclusiva en `:21` y `:21000-21010`. | `07_ftp_contenedor_docker_activo.png` | **OK** |
-| **CON-04** | Backup completo de contenedor (`vzdump`) | Ejecución de `vzdump 104 --mode snapshot --compress zstd` en `pvexx`. | Respaldo íntegro de `623 MB` generado en `18 s`. | `17_backup_y_restore_contenedor_lxc_2.png` | **OK** |
-| **CON-05** | Restauración completa del LXC `104` | Ejecución de `pct restore 104 ... --storage local-lvm --force`. | Restauración completada en `14,674 s` (`455 MiB/s`) y estado `running`. | `17_backup_y_restore_contenedor_lxc2_2.png` | **OK** |
-| **SEG-05** | Aislamiento y puertos pasivos acotados | Inspección de procesos y puertos publicados en `CT 104`. | Exposición estricta de `21/tcp` y `21000-21010/tcp`. | `07_ftp_contenedor_docker_activo.png` | **OK** |
-| **SEG-08** | Conectividad autorizada FTP → BBDD | Prueba `nc -zv -w 3 10.10.20.10 3306` desde `Servidor-FTP`. | Conexión establecida (`succeeded!`) hacia MySQL en Intranet. | `08_ftp_conectividad_hacia_bbdd.png` | **OK** |
-| **MON-01** | Monitorización activa de disponibilidad | Sondeo periódico desde `Uptime Kuma` (`FTP-NCC`). | Disponibilidad sostenida del `100 %` en el panel centralizado. | `18_monitorizacion_uptime_kuma_operativo.png` | **OK** |
+| **AUT-02** | Persistencia del contenedor Docker | Política `restart: unless-stopped` en `ftp_bcn` tras reinicio del LXC `104`. | Contenedor `ftp_bcn` levantado automáticamente (`Up`). | [Ver captura 07](../02-Redes-y-seguridad/evidencias/07_ftp_contenedor_docker_activo.png) | **OK** |
+| **CON-03** | Eliminación de conflicto de puertos | Deshabilitación de `vsftpd` nativo (`systemctl disable --now vsftpd`). | Contenedor `ftp_bcn` operando en exclusiva en `:21` y `:21000-21010`. | [Ver captura 07](../02-Redes-y-seguridad/evidencias/07_ftp_contenedor_docker_activo.png) | **OK** |
+| **CON-04** | Backup completo de contenedor (`vzdump`) | Ejecución de `vzdump 104 --mode snapshot --compress zstd` en `pvexx`. | Respaldo íntegro de `623 MB` generado en `18 s`. | [Ver captura 17a](../02-Redes-y-seguridad/evidencias/17_backup_y_restore_contenedor_lxc_2.png) | **OK** |
+| **CON-05** | Restauración completa del LXC `104` | Ejecución de `pct restore 104 ... --storage local-lvm --force`. | Restauración completada en `14,674 s` (`455 MiB/s`) y estado `running`. | [Ver captura 17b](../02-Redes-y-seguridad/evidencias/17_backup_y_restore_contenedor_lxc2_2.png) | **OK** |
+| **SEG-05** | Aislamiento y puertos pasivos acotados | Inspección de procesos y puertos publicados en `CT 104`. | Exposición estricta de `21/tcp` y `21000-21010/tcp`. | [Ver captura 07](../02-Redes-y-seguridad/evidencias/07_ftp_contenedor_docker_activo.png) | **OK** |
+| **SEG-08** | Conectividad autorizada FTP → BBDD | Prueba `nc -zv -w 3 10.10.20.10 3306` desde `Servidor-FTP`. | Conexión establecida (`succeeded!`) hacia MySQL en Intranet. | [Ver captura 08](../02-Redes-y-seguridad/evidencias/08_ftp_conectividad_hacia_bbdd.png) | **OK** |
+| **MON-01** | Monitorización activa de disponibilidad | Sondeo periódico desde `Uptime Kuma` (`FTP-NCC`). | Disponibilidad sostenida del `100 %` en el panel centralizado. | [Ver captura 18](../02-Redes-y-seguridad/evidencias/18_monitorizacion_uptime_kuma_operativo.png) | **OK** |
 
 ---
 
