@@ -6,20 +6,21 @@ Esta guía proporciona las instrucciones paso a paso para conectar estaciones cl
 
 ## 1. Requisitos Previos del Equipo Cliente
 
-* **Sistemas operativos soportados:** Windows 10/11 o distribuciones Linux modernas (Ubuntu 22.04/24.04 LTS o superior).
-* **Navegador web:** Google Chrome, Mozilla Firefox o Microsoft Edge.
-* **Conectividad de red en IsardVDI:**
-  * **En Red Local (LAN Privada):** Tarjeta de red asociada a la misma red privada que la interfaz `enp3s0` (`vmbr2`) de Proxmox.
-  * **En Acceso Remoto (VPN):** Cliente VPN de IsardVDI activo y conectado.
+- **Sistemas operativos soportados:** Windows 10/11 o distribuciones Linux modernas (Ubuntu 22.04/24.04 LTS o superior).
+- **Navegador web:** Google Chrome, Mozilla Firefox o Microsoft Edge.
+- **Conectividad de red en IsardVDI:**
+  - **En Red Local (LAN Privada):** Tarjeta de red asociada a la misma red privada que la interfaz `enp3s0` (`vmbr2`) de Proxmox (`pvexx`).
+  - **En Acceso Remoto (VPN):** Cliente VPN de IsardVDI activo y conectado a la interfaz `enp2s0` de `pvexx`.
 
 ---
 
 ## 2. Configuración de Red e Instalación en el Cliente
 
 ### 2.1. Acceso en Red Local (DHCP Automático + Opción 121)
-El servidor Proxmox (`192.168.2.1`) entrega de forma totalmente automática mediante `dnsmasq` la IP (`192.168.2.50` – `192.168.2.150`), el servidor DNS (`192.168.2.1`) y la ruta estática hacia la red de servidores (`10.10.10.0/24` mediante la **Opción DHCP 121**).
 
-* **Configuración en Clientes Windows:**
+El servidor Proxmox (`192.168.2.1`) entrega de forma automática mediante `dnsmasq` la dirección IP (`192.168.2.50` – `192.168.2.150`), el servidor DNS (`192.168.2.1`) y la ruta estática hacia la DMZ (`10.10.10.0/24` mediante la **Opción DHCP 121**), manteniendo aislada la subred Intranet (`10.10.20.0/24`).
+
+- **Configuración en Clientes Windows:**
   1. Abrir **Panel de control > Redes e Internet > Centro de redes y recursos compartidos > Cambiar configuración del adaptador**.
   2. Hacer clic derecho en el adaptador de red privada > **Propiedades** > **Protocolo de Internet versión 4 (TCP/IPv4)**.
   3. Marcar **Obtener una dirección IP automáticamente** y **Obtener la dirección del servidor DNS automáticamente**.
@@ -30,7 +31,7 @@ El servidor Proxmox (`192.168.2.1`) entrega de forma totalmente automática medi
      ipconfig /flushdns
      ```
 
-* **Configuración en Clientes Linux (Ubuntu / Netplan):**
+- **Configuración en Clientes Linux (Ubuntu / Netplan):**
   Editar `/etc/netplan/01-netcfg.yaml` con `dhcp4: true` y `mtu: 1446` (necesario por la encapsulación VXLAN de IsardVDI):
   ```yaml
   network:
@@ -50,46 +51,55 @@ El servidor Proxmox (`192.168.2.1`) entrega de forma totalmente automática medi
   ```
 
 ### 2.2. Acceso Remoto por VPN (IsardVDI)
-Cuando el usuario accede desde su equipo anfitrión mediante la VPN de IsardVDI, el tráfico entra por la interfaz `enp2s0` de Proxmox (`10.2.169.223`), donde el hipervisor redirige automáticamente los puertos web (`80` y `443`) hacia `WEB-NCC` (`10.10.10.20`).
-* **URL de acceso por VPN:** `https://<IP_VPN_PROXMOX>` (ej. `https://10.2.169.223`) o `https://educacion.local` (si el cliente VPN resuelve `educacion.local` mediante el DNS del proyecto). Si se escribe `http://…`, el servidor redirige automáticamente a HTTPS.
-* **Aviso del navegador:** el certificado es autofirmado, por lo que el navegador muestra una advertencia la primera vez. Se puede aceptar la excepción o importar el certificado como indica `03-servicios/06-configuracion-https-tls.md` (sección 5).
+
+Cuando el usuario accede desde su equipo anfitrión mediante la VPN de IsardVDI, el tráfico entra por la interfaz `enp2s0` de Proxmox (`pvexx`), donde el hipervisor redirige mediante `DNAT` los puertos web (`80` y `443`) hacia `WEB-NCC` (`10.10.10.20`).
+
+- **URL de acceso por VPN:** `https://educacion.local` o `https://<IP_VPN_PROXMOX>` (incluida en los nombres alternativos SAN del certificado). Si se introduce `http://…`, Nginx redirige automáticamente (`301`) a `https://`.
+- **Aviso del navegador:** Al tratarse de un certificado autofirmado para un dominio privado (`.local`), el navegador muestra una advertencia la primera vez. Se puede aceptar la excepción o importar el certificado como se indica en `03-servicios/06-configuracion-https-tls.md` (sección 5).
 
 ---
 
 ## 3. Guía de Uso del Portal Web (`https://educacion.local`)
 
 ### 3.1. Inicio de Sesión con Credenciales LDAP
+
 1. Abrir el navegador e introducir **`https://educacion.local`**.
-2. En la pantalla de **Autenticación Institucional**, introducir el identificador de usuario (**UID**, por ejemplo un UID autorizado (por ejemplo, `bchecker`)) y su contraseña.
+2. En la pantalla de **Autenticación Institucional**, introducir el identificador de usuario (**UID**, por ejemplo `bchecker` o `admin`) y su contraseña.
 3. Pulsar **Iniciar Sesión**.
 
-> **Aviso de Seguridad (`ppolicy`):** El sistema admite un máximo de **3 intentos fallidos**. La pantalla indica los intentos restantes tras cada error. Al tercer fallo consecutivo, la cuenta queda **bloqueada automáticamente durante 15 minutos** (o hasta que un administrador la desbloquee).
+> **Aviso de Seguridad (`ppolicy`):** El directorio OpenLDAP admite un máximo de **3 intentos fallidos** (en una ventana de 5 minutos). Tras cada fallo se muestran los intentos restantes; al 3.º fallo consecutivo, la cuenta queda **bloqueada automáticamente durante 15 minutos** (`900 s`) o hasta que un administrador la desbloquee.
 
-### 3.2. Búsqueda y Filtrado de Centros Educativos
-* **Búsqueda libre:** Escribir en el campo de búsqueda para filtrar por nombre del centro, calle o tipo de enseñanza.
-* **Filtro por distrito:** Seleccionar cualquier distrito municipal de Barcelona en el desplegable y pulsar **Filtrar**.
-* **Restaurar listado:** Pulsar el botón **`X`** para limpiar los criterios de filtrado.
+### 3.2. Búsqueda, Filtrado y Geolocalización
+
+- **Búsqueda libre:** Escribir en el campo de búsqueda para filtrar por nombre del centro, vía pública o categoría.
+- **Filtro por distrito:** Seleccionar un distrito municipal de Barcelona en el desplegable y pulsar **Filtrar**.
+- **Mapa interactivo:** Visualizar los centros filtrados sobre el mapa de Barcelona y pulsar **Mapa** en cualquier fila para centrar el marcador y ver su ficha.
+- **Restaurar listado:** Pulsar **`X`** para limpiar los filtros aplicados.
 
 ### 3.3. Gestión CRUD de Equipamientos
-* **Añadir Equipamiento:** Pulsar **`+ Añadir Equipamiento`**, completar los campos (*Reg. ID*, *Nombre*, *Calle*, *Número*, *Barrio*, *Distrito*, *Categoría*) y pulsar **Crear Equipamiento**.
-* **Editar Equipamiento:** Pulsar **`Editar`** en la fila del centro deseado, actualizar los datos y confirmar.
-* **Eliminar Equipamiento:** Pulsar **`Eliminar`** y aceptar el cuadro de confirmación.
+
+- **Añadir Equipamiento:** Pulsar **`+ Añadir Equipamiento`**, completar los campos (*Reg. ID*, *Nombre*, *Calle*, *Número*, *Barrio*, *Distrito*, *Categoría* y, opcionalmente, *Latitud* y *Longitud*) y pulsar **Crear Equipamiento**.
+- **Editar Equipamiento:** Pulsar **`Editar`** en la fila del centro deseado, actualizar los datos y confirmar.
+- **Eliminar Equipamiento:** Pulsar **`Eliminar`** y aceptar el cuadro de confirmación.
 
 ### 3.4. Panel de Administración y Desbloqueo (Grupo `admins`)
-Los usuarios pertenecientes al grupo `admins` (distinguidos con la etiqueta amarilla **`Admin`** junto a su nombre):
-* Visualizan un **banner superior** con todas las cuentas LDAP bloqueadas en ese momento y pueden liberarlas al instante pulsando **`Desbloquear`**.
-* Pueden gestionar altas, bajas y grupos desde la interfaz **LAM** en `http://10.10.10.30/lam` (si HTTP está habilitado).
+
+Los usuarios pertenecientes al grupo `admins` (`gidNumber: 10000`, identificados con la etiqueta **`Admin`**):
+- Visualizan en el portal un **banner superior** con las cuentas LDAP bloqueadas por `ppolicy` y pueden liberarlas al instante pulsando **`Desbloquear`**.
 
 ---
 
-## 4. Acceso al Servidor de Archivos FTP (`F-NCC`)
+## 4. Acceso al Servidor de Archivos FTP (`Servidor-FTP`)
 
-Para subir o descargar ficheros de intercambio desde un cliente Windows o Linux:
+Para subir o descargar ficheros de intercambio desde un cliente compatible con **modo pasivo** (`PASV`, puertos `21` y `21000-21010`):
+
 ```bash
 ftp 10.10.10.10
 # Usuario: bchecker
 # Contraseña: bchecker121
 ```
+
+> En Windows se recomienda utilizar **FileZilla**, **WinSCP** o el Explorador de archivos (`ftp://10.10.10.10`), ya que el cliente heredado `ftp.exe` de consola no soporta el modo pasivo.
 
 ---
 
@@ -97,7 +107,7 @@ ftp 10.10.10.10
 
 | Incidencia / Síntoma | Causa Probable | Solución |
 | :--- | :--- | :--- |
-| **El navegador no encuentra `educacion.local`** | El equipo cliente tiene una IP o DNS antiguo en caché. | Ejecutar `ipconfig /renew && ipconfig /flushdns` (Windows) o `sudo resolvectl flush-caches` (Linux) y verificar `nslookup educacion.local` (debe resolver `educacion.local` a `10.10.10.20`). |
-| **La página se queda cargando sin terminar** | Desajuste de MTU en el túnel VPN de IsardVDI o IP VPN renovada tras reiniciar Proxmox. | Verificar `mtu 1446` en el cliente. Si accedes por VPN, entrar mediante `[http://10.2.169.223](http://10.2.169.223)`. |
-| **Mensaje *"Cuenta bloqueada"* al iniciar sesión** | Se han superado los 3 intentos fallidos configurados en OpenLDAP `ppolicy`. | Esperar 15 minutos o solicitar a un usuario `admins` que pulse **Desbloquear** en el portal web. |
-| **El portal carga pero se queda esperando tras pulsar *Iniciar Sesión*** | El servicio LDAP (`10.10.10.30`) o MySQL (`10.10.20.10`) está detenido, o falta la ruta Intranet (`10.10.20.1`). | Avisar al administrador para revisar `pct list` y verificar la interfaz `vmbr1:0` (`10.10.20.1`) en Proxmox. |
+| **El navegador no resuelve `educacion.local`** | Caché DNS o concesión DHCP desactualizada en el cliente. | Ejecutar `ipconfig /renew && ipconfig /flushdns` (Windows) o `sudo resolvectl flush-caches` (Linux) y comprobar `nslookup educacion.local` (debe apuntar a `10.10.10.20`). |
+| **La página tarda o no carga por VPN** | Desajuste de MTU (`1446`) en el túnel VPN de IsardVDI o IP VPN cambiada tras reiniciar `pvexx`. | Verificar `mtu 1446` en el cliente y acceder mediante `https://<IP_VPN_PROXMOX>`. |
+| **Mensaje *"Cuenta bloqueada"* al iniciar sesión** | Se han superado los 3 intentos fallidos configurados en OpenLDAP `ppolicy`. | Esperar 15 minutos (`900 s`) o solicitar a un usuario del grupo `admins` que pulse **Desbloquear** en `https://educacion.local`. |
+| **Error de conexión al iniciar sesión o al guardar en el CRUD** | Alguno de los servicios internos (`LDAP-NCC` en `10.10.20.30` o `B-NCC` en `10.10.20.10`) o la ruta `vmbr1:0` está caída. | Avisar al administrador para revisar el estado de los contenedores (`CT 103`, `CT 105`, `CT 106`) y `Uptime Kuma` (`https://educacion.local:3001`). |
