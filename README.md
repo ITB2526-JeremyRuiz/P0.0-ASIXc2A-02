@@ -34,6 +34,7 @@ Este repositorio reúne la documentación técnica, de red, de servicios, normat
 
 ### 5. `05-Normativa-PRL/` — Prevención de Riesgos Laborales
 - [PRL de oficina y puesto de trabajo](05-Normativa-PRL/01-PRL.md) — Ergonomía, iluminación, orden/cableado y evidencias en puesto de trabajo.
+- [Riesgos técnicos de la infraestructura](05-Normativa-PRL/02-riesgos-tecnicos-infraestructura.md) — Medidas preventivas operativas y técnicas sobre nodos, red y servicios.
 
 ---
 
