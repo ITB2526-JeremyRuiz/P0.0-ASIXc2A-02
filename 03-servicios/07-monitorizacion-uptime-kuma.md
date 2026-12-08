@@ -109,7 +109,7 @@ La instancia ejecuta **5 sondas de comprobación periódica**, una cada **60 seg
 | :--- | :--- | :--- | :--- | :--- |
 | **`Portal Web Educacion (HTTPS)`** | `WEB-NCC` (`10.10.10.20`) | `HTTP(s)` | `[https://educacion.local](https://educacion.local)` | Código esperado `200`, ignorar validación CA autofirmada |
 | **`LDAP-NCC (Directorio)`** | `LDAP-NCC` (`10.10.10.30`) | `Puerto TCP` | `10.10.10.30:389` | Comprobación de socket OpenLDAP (`slapd`) activo |
-| **`FTP-NCC`** | `Servidor-FTP` (`10.10.10.40`) | `Puerto TCP` | `10.10.10.40:21` | Comprobación del puerto de control `vsftpd` (`ftp_bcn`) |
+| **`FTP-NCC`** | `Servidor-FTP` (`10.10.10.10`) | `Puerto TCP` | `10.10.10.10:21` | Comprobación del puerto de control `vsftpd` (`ftp_bcn`) |
 | **`BBDD MySQL (B-NCC)`** | `B-NCC` (`10.10.20.10`) | `Puerto TCP` | `10.10.20.10:3306` | Comprobación de instancia MySQL 8.0 (`mysql_bcn_db`) |
 | **`SSH Web-NCC`** | `WEB-NCC` (`10.10.10.20`) | `Puerto TCP` | `10.10.10.20:22` | Verificación de demonio OpenSSH operativo |
 

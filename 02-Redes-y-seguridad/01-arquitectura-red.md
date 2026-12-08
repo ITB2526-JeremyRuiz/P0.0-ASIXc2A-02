@@ -25,7 +25,7 @@ flowchart TB
         subgraph PVE["Proxmox VE - pvexx (rol de router R-NCC + hipervisor)"]
             subgraph DMZ["DMZ · vmbr1 · 10.10.10.0/24"]
                 W["WEB-NCC (CT 105)<br/>10.10.10.20"]
-                F["Servidor-FTP (CT 104)<br/>10.10.10.40"]
+                F["Servidor-FTP (CT 104)<br/>10.10.10.10"]
             end
             subgraph INTRA["Intranet · vmbr1:0 · 10.10.20.0/24"]
                 B["B-NCC (CT 106)<br/>10.10.20.10"]
@@ -112,7 +112,7 @@ Se retiró el router contenedorizado independiente y se centralizaron las funcio
          │                    │                      │
          ├──► 10.10.10.20     ├──► 10.10.20.10       └──► 192.168.2.50 - .150
          │    WEB-NCC (Web)   │    B-NCC (BBDD/Kuma)      CLI-LINUX / CLI-WIN
-         └──► 10.10.10.40     └──► 10.10.10.30
+         └──► 10.10.10.10     └──► 10.10.10.30
               Servidor-FTP         LDAP-NCC (LDAP)
 ```
 
@@ -223,8 +223,8 @@ address=/educacion.local/10.10.10.20
 address=/www.educacion.local/10.10.10.20
 address=/web-ncc/10.10.10.20
 address=/w-ncc/10.10.10.20
-address=/servidor-ftp/10.10.10.40
-address=/f-ncc/10.10.10.40
+address=/servidor-ftp/10.10.10.10
+address=/f-ncc/10.10.10.10
 address=/b-ncc/10.10.20.10
 address=/ldap-ncc/10.10.10.30
 
@@ -267,7 +267,7 @@ network:
           via: 10.10.10.1
 ```
 
-### 4.2. Servidor FTP (`Servidor-FTP` — `10.10.10.40`)
+### 4.2. Servidor FTP (`Servidor-FTP` — `10.10.10.10`)
 
 ```yaml
 network:
@@ -277,7 +277,7 @@ network:
       dhcp4: true
     eth1:
       addresses:
-        - 10.10.10.40/24
+        - 10.10.10.10/24
       routes:
         - to: 10.10.20.0/24
           via: 10.10.10.1
@@ -348,7 +348,7 @@ network:
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Host** | `pvexx` | VM en IsardVDI (Proxmox VE) | Debian GNU/Linux | `10.10.10.1`, `10.10.20.1`, `192.168.2.1` | `vmbr0`, `vmbr1`, `vmbr1:0`, `vmbr2` | Router, NAT/DNAT, DNS y DHCP (`dnsmasq`), KVM/LXC | Activo |
 | **CT 103** | `LDAP-NCC` | LXC Nativo | Ubuntu Server | `10.10.10.30/24` | Intranet (`vmbr1:0`) | OpenLDAP (`slapd` + `ppolicy`) | Activo |
-| **CT 104** | `Servidor-FTP` | LXC + Docker | Ubuntu Server | `10.10.10.40/24` | DMZ (`vmbr1`) | vsftpd (`fauria/vsftpd` - `ftp_bcn`) | Activo |
+| **CT 104** | `Servidor-FTP` | LXC + Docker | Ubuntu Server | `10.10.10.10/24` | DMZ (`vmbr1`) | vsftpd (`fauria/vsftpd` - `ftp_bcn`) | Activo |
 | **CT 105** | `WEB-NCC` | LXC Nativo | Ubuntu Server | `10.10.10.20/24` | DMZ (`vmbr1`) | Nginx `1.24.0` + PHP `8.3-FPM` | Activo |
 | **CT 106** | `B-NCC` | LXC + Docker Compose | Ubuntu Server | `10.10.20.10/24` | Intranet (`vmbr1:0`) | MySQL `8.0` (`mysql_bcn_db`) + `Uptime Kuma` | Activo |
 | **CT 102** | `CLI-LINUX` | VM / LXC | Ubuntu Desktop/Server | `192.168.2.50`–`.150` (DHCP) | Clientes (`vmbr2`) | Estación cliente de pruebas | Activo |
@@ -372,7 +372,7 @@ network:
 - **Función:** Transferencia segura de ficheros en la DMZ y acceso autorizado hacia la base de datos.
 - **Despliegue:** Contenedor Docker `ftp_bcn` (imagen `fauria/vsftpd`), con el servicio nativo `vsftpd` deshabilitado para evitar conflictos de puerto.
 - **Puertos:** TCP `21` (control) y TCP `21000-21010` (modo pasivo acotado).
-- **Red:** `10.10.10.40/24` en zona DMZ (`vmbr1`).
+- **Red:** `10.10.10.10/24` en zona DMZ (`vmbr1`).
 - **Documentación:** `03-servicios/02-configuracion-servidor-ftp.md`.
 
 #### `WEB-NCC` — Servidor Web y Portal CRUD (CT 105)
@@ -399,5 +399,5 @@ La política de enrutamiento y cortafuegos garantiza que la subred Intranet (`10
 | Clientes (`192.168.2.0/24`) | Intranet (`10.10.20.0/24`) | TCP `3306`, `22` | **Bloqueado:** Sin ruta directa hacia Intranet (`Connection timed out` verificado). |
 | Acceso Externo / VPN (`enp2s0`) | `WEB-NCC` (`10.10.10.20`) | TCP `80`, `443` | **Permitido:** Redirección `DNAT` en `PREROUTING` con ajuste `TCPMSS`. |
 | `WEB-NCC` (`10.10.10.20`) | `B-NCC` (`10.10.20.10`) / `LDAP-NCC` (`10.10.10.30`) | TCP `3306` / `389` | **Permitido:** Enrutamiento inter-VLAN/puente interno a través de `pvexx`. |
-| `Servidor-FTP` (`10.10.10.40`) | `B-NCC` (`10.10.20.10`) | TCP `3306` | **Permitido:** Enrutamiento interno autorizado hacia MySQL. |
+| `Servidor-FTP` (`10.10.10.10`) | `B-NCC` (`10.10.20.10`) | TCP `3306` | **Permitido:** Enrutamiento interno autorizado hacia MySQL. |
 | Todos los nodos | Internet | Todo | **Permitido:** Traducción de salida `MASQUERADE` en `vmbr0`. |

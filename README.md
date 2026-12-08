@@ -45,7 +45,7 @@ Este repositorio reúne la documentación técnica, de red, de servicios, normat
 | `pvexx` (Proxmox VE) | Hipervisor, router, NAT, DNS y DHCP (`dnsmasq`) | `vmbr0`, `enp2s0` (VPN), `vmbr1` (DMZ), `vmbr1:0` (Intranet), `vmbr2` (Clientes) | Gateways `10.10.10.1`, `10.10.20.1`, `192.168.2.1` | DNS `53`, DHCP `67`, DNAT web `80`/`443` |
 | `Servidor-FTP` (`CT 104`) | Transferencia de archivos | DMZ | `10.10.10.10/24` | TCP `21`, rango pasivo `21000–21010` |
 | `WEB-NCC` (`CT 105`) | Portal CRUD Nginx / PHP-FPM | DMZ | `10.10.10.20/24` | TCP `80`, `443` |
-| `LDAP-NCC` (`CT 103`) | OpenLDAP y LAM | Red interna / servicios | `10.10.20.30/24` *(confirmar según despliegue)* | TCP `389`, LAM |
+| `LDAP-NCC` (`CT 103`) | OpenLDAP y LAM | Red interna / servicios | `10.10.10.30/24` *(confirmar según despliegue)* | TCP `389`, LAM |
 | `B-NCC` (`CT 106`) | MySQL 8.0 y Uptime Kuma | Intranet | `10.10.20.10/24` | TCP `3306`, Kuma `3001` |
 | Clientes Linux / Windows | Equipos de prueba y operación | Red de clientes | DHCP `192.168.2.50–192.168.2.150` | DNS, HTTP/HTTPS, FTP y servicios autorizados |
 

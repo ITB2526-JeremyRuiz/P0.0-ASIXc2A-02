@@ -1,6 +1,6 @@
 # Configuración del Servidor de Transferencia de Ficheros (`Servidor-FTP` / `F-NCC`)
 
-Este documento describe el despliegue, la resolución de conflictos de puertos, la configuración de red pasiva, la validación y el mantenimiento del servidor de transferencia de archivos **`Servidor-FTP`** (alias DNS `f-ncc`), alojado en el contenedor **`CT 104`** dentro de la Zona Desmilitarizada (**DMZ — `10.10.10.40/24`**).
+Este documento describe el despliegue, la resolución de conflictos de puertos, la configuración de red pasiva, la validación y el mantenimiento del servidor de transferencia de archivos **`Servidor-FTP`** (alias DNS `f-ncc`), alojado en el contenedor **`CT 104`** dentro de la Zona Desmilitarizada (**DMZ — `10.10.10.10/24`**).
 
 **Índice**
 
@@ -19,8 +19,8 @@ Este documento describe el despliegue, la resolución de conflictos de puertos, 
 | Parámetro | Valor |
 | :--- | :--- |
 | **Contenedor LXC** | `CT 104` (`Servidor-FTP`) |
-| **Ubicación de red** | Zona DMZ (`vmbr1`), IP estática `10.10.10.40/24`, puerta de enlace `10.10.10.1` |
-| **Resolución DNS** | `servidor-ftp` / `f-ncc` → `10.10.10.40`, resuelto por `dnsmasq` en `pvexx` |
+| **Ubicación de red** | Zona DMZ (`vmbr1`), IP estática `10.10.10.10/24`, puerta de enlace `10.10.10.1` |
+| **Resolución DNS** | `servidor-ftp` / `f-ncc` → `10.10.10.10`, resuelto por `dnsmasq` en `pvexx` |
 | **Motor FTP** | Imagen Docker `fauria/vsftpd`, contenedor `ftp_bcn` |
 | **Modo de transferencia** | Pasivo: puerto de control TCP `21` y rango de datos acotado TCP `21000-21010` |
 | **Usuario de pruebas** | `bchecker` (credencial gestionada localmente mediante variables de entorno) |
@@ -75,7 +75,7 @@ services:
     environment:
       FTP_USER: bchecker
       FTP_PASSWORD: ${FTP_PASSWORD:?Define FTP_PASSWORD en el entorno antes de desplegar}
-      PASV_ADDRESS: 10.10.10.40
+      PASV_ADDRESS: 10.10.10.10
       PASV_MIN_PORT: 21000
       PASV_MAX_PORT: 21010
       LOG_STDOUT: "YES"
@@ -89,7 +89,7 @@ volumes:
   ftp_data:
 ```
 
-**Justificación del modo pasivo acotado.** En el modo pasivo es el cliente quien inicia las conexiones de datos hacia el servidor. `PASV_ADDRESS` debe coincidir con la dirección IP real de `Servidor-FTP` en la DMZ (`10.10.10.40`), alcanzable desde la red de clientes. Acotar el rango a 11 puertos (`21000-21010`) minimiza la superficie de exposición en el cortafuegos.
+**Justificación del modo pasivo acotado.** En el modo pasivo es el cliente quien inicia las conexiones de datos hacia el servidor. `PASV_ADDRESS` debe coincidir con la dirección IP real de `Servidor-FTP` en la DMZ (`10.10.10.10`), alcanzable desde la red de clientes. Acotar el rango a 11 puertos (`21000-21010`) minimiza la superficie de exposición en el cortafuegos.
 
 ---
 
@@ -118,7 +118,7 @@ ping -c 3 f-ncc
 
 # Fichero de prueba y sesión FTP interactiva en modo pasivo
 echo "prueba Servidor-FTP" > datos_prueba.txt
-ftp 10.10.10.40
+ftp 10.10.10.10
 # Usuario: bchecker
 # ftp> passive
 # ftp> ls
@@ -127,7 +127,7 @@ ftp 10.10.10.40
 # ftp> bye
 ```
 
-**`CLI-WIN`:** el cliente heredado `ftp.exe` de la línea de comandos de Windows no soporta el modo pasivo (`PASV`), por lo que el listado de directorios fallará. Debe utilizarse un cliente compatible con modo pasivo como **FileZilla**, **WinSCP** o el Explorador de archivos (`ftp://10.10.10.40`).
+**`CLI-WIN`:** el cliente heredado `ftp.exe` de la línea de comandos de Windows no soporta el modo pasivo (`PASV`), por lo que el listado de directorios fallará. Debe utilizarse un cliente compatible con modo pasivo como **FileZilla**, **WinSCP** o el Explorador de archivos (`ftp://10.10.10.10`).
 
 ---
 
@@ -167,7 +167,7 @@ El volumen persistente `ftp_data` queda incluido íntegramente dentro de las cop
 | :--- | :--- | :--- |
 | Error `Bind for 0.0.0.0:21 failed: port is already allocated` | El servicio nativo `vsftpd` está ocupando el puerto `21` | Ejecutar `systemctl disable --now vsftpd` y volver a lanzar `docker compose up -d`. |
 | Tiempo de espera al conectar al puerto `21` | Ruta o contenedor detenido | Comprobar `ping f-ncc`, verificar la ruta `10.10.10.0/24` vía `192.168.2.1` en el cliente y revisar `docker ps` en `CT 104`. |
-| El login funciona, pero `ls` o `put` dan `425 Can't open data connection` | Rango pasivo bloqueado o `PASV_ADDRESS` incorrecta | Verificar `PASV_ADDRESS=10.10.10.40` y comprobar que `21000-21010` están en escucha (`ss -tlnp`). |
+| El login funciona, pero `ls` o `put` dan `425 Can't open data connection` | Rango pasivo bloqueado o `PASV_ADDRESS` incorrecta | Verificar `PASV_ADDRESS=10.10.10.10` y comprobar que `21000-21010` están en escucha (`ss -tlnp`). |
 | `530 Login incorrect` | Usuario o contraseña distintos de los definidos | Revisar `FTP_USER` y `FTP_PASSWORD` en el entorno y recrear el contenedor (`docker compose up -d --force-recreate`). |
 | Falla solo desde clientes Windows CLI | `ftp.exe` no soporta modo pasivo | Utilizar FileZilla, WinSCP o el Explorador de archivos de Windows. |
 

@@ -18,7 +18,7 @@ Este documento describe el despliegue del servidor de base de datos **`B-NCC`** 
 
 ## 1. Descripción General del Nodo
 
-El servidor **`B-NCC`** (`CT 106`, IP `10.10.20.10/24`) está desplegado en la **Intranet** (`vmbr1:0` — `10.10.20.0/24`). Gracias a la segmentación de red configurada en `pvexx`, los clientes externos (`192.168.2.0/24`) no disponen de ruta directa hacia esta subred, permitiendo únicamente conexiones autorizadas al puerto `3306/tcp` desde `WEB-NCC` (`10.10.10.20`) y `Servidor-FTP` (`10.10.10.40`) (ver `../02-Redes-y-seguridad/01-arquitectura-red.md`).
+El servidor **`B-NCC`** (`CT 106`, IP `10.10.20.10/24`) está desplegado en la **Intranet** (`vmbr1:0` — `10.10.20.0/24`). Gracias a la segmentación de red configurada en `pvexx`, los clientes externos (`192.168.2.0/24`) no disponen de ruta directa hacia esta subred, permitiendo únicamente conexiones autorizadas al puerto `3306/tcp` desde `WEB-NCC` (`10.10.10.20`) y `Servidor-FTP` (`10.10.10.10`) (ver `../02-Redes-y-seguridad/01-arquitectura-red.md`).
 
 El nodo aloja los servicios contenerizados orquestados con Docker Compose en `/root/db`:
 
