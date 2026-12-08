@@ -25,7 +25,7 @@ Este documento detalla la arquitectura, la instalación, la configuración de **
 | **Mapa de centros** | Leaflet 1.9.4 + OpenStreetMap | Geolocalización de los equipamientos sobre el portal (ver `08-geolocalizacion-mapa-web.md`). |
 | **Dominio local** | `[https://educacion.local](https://educacion.local)` | Resuelto por `dnsmasq` en `pvexx` hacia `10.10.10.20`. |
 | **Base de datos** | MySQL 8.0 en `B-NCC` | Conexión a `10.10.20.10:3306` (base `bcn_educacio`, tabla `equipaments`). |
-| **Autenticación** | OpenLDAP en `LDAP-NCC` | Inicio de sesión contra `10.10.20.30:389` (ver sección 4.3). |
+| **Autenticación** | OpenLDAP en `LDAP-NCC` | Inicio de sesión contra `10.10.10.30:389` (ver sección 4.3). |
 | **Cuenta de administración** | `bchecker` | Usuario local con shell `/bin/bash` y grupo `sudo`, según el estándar del proyecto. |
 
 ---
@@ -117,7 +117,7 @@ systemctl reload nginx
 
 ### 4.3. Autenticación con OpenLDAP
 
-El acceso al portal exige iniciar sesión contra el directorio `dc=educacion,dc=local` alojado en `LDAP-NCC` (`10.10.20.30:389`).
+El acceso al portal exige iniciar sesión contra el directorio `dc=educacion,dc=local` alojado en `LDAP-NCC` (`10.10.10.30:389`).
 
 - **Política de bloqueo (`ppolicy`):** tras tres intentos fallidos (`pwdMaxFailure: 3`) se bloquea la cuenta durante 15 minutos (`pwdLockoutDuration: 900`), mostrando un aviso preventivo en el último intento.
 - **Desbloqueo administrativo integrado:** los usuarios con privilegios de administración (`admin`, `bchecker`) visualizan un banner de alerta en el portal con el botón **`[Desbloquear]`**, que elimina el atributo `pwdAccountLockedTime` en OpenLDAP.
@@ -244,7 +244,7 @@ bcn_educacio_app/.env
 | Se descarga el `.php` en lugar de ejecutarse | Falta el bloque `location ~ \.php$` | Revisar `/etc/nginx/sites-available/default` y ejecutar `nginx -t`. |
 | `404 Not Found` en la raíz | Falta `index.php` o la directiva `try_files` está mal escrita | Comprobar `/var/www/html` y que `try_files` lleve espacios (`$uri$uri/ =404`). |
 | Error de conexión a la base de datos | `B-NCC` caído, ruta o regla de cortafuegos | Desde `WEB-NCC`: `nc -zv 10.10.20.10 3306`. Revisar el enrutamiento inter-subred en `pvexx`. |
-| No se puede iniciar sesión | `LDAP-NCC` inaccesible o cuenta bloqueada | `nc -zv 10.10.20.30 389` y consultar `pwdAccountLockedTime` con `ldapsearch` (o desbloquear desde el panel admin). |
+| No se puede iniciar sesión | `LDAP-NCC` inaccesible o cuenta bloqueada | `nc -zv 10.10.10.30 389` y consultar `pwdAccountLockedTime` con `ldapsearch` (o desbloquear desde el panel admin). |
 | `educacion.local` no resuelve | DNS del cliente | `nslookup educacion.local` debe devolver `10.10.10.20`; revisar `dnsmasq` en `pvexx`. |
 | Caracteres extraños (*mojibake*) | Conexión sin `utf8mb4` | Comprobar `mysqli_set_charset($conn, 'utf8mb4')` en la aplicación. |
 

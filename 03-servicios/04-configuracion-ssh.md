@@ -12,7 +12,7 @@ Para garantizar una administración remota segura y auditada sin exponer cuentas
 | :--- | :--- | :--- | :--- | :--- |
 | **`WEB-NCC` (`CT 105`)** | Servidor Web CRUD (DMZ) | `10.10.10.20/24` | TCP `22` (DNAT VPN `2220`) | Clave pública Ed25519 + Contraseña (`bchecker121`) |
 | **`Servidor-FTP` (`CT 104`)** | Servidor FTP pasivo (DMZ) | `10.10.10.40/24` | TCP `22` | Clave pública Ed25519 + Contraseña (`bchecker121`) |
-| **`LDAP-NCC` (`CT 103`)** | Directorio OpenLDAP + `ppolicy` (Intranet) | `10.10.20.30/24` | TCP `22` | Clave pública Ed25519 + Contraseña (`bchecker121`) |
+| **`LDAP-NCC` (`CT 103`)** | Directorio OpenLDAP + `ppolicy` (Intranet) | `10.10.10.30/24` | TCP `22` | Clave pública Ed25519 + Contraseña (`bchecker121`) |
 | **`B-NCC` (`CT 106`)** | Base de Datos MySQL 8.0 + Uptime Kuma (Intranet) | `10.10.20.10/24` | TCP `22` | Clave pública Ed25519 + Contraseña (`bchecker121`) |
 | **`CLI-LINUX` (`CT 102`)** | Estación cliente y consola de gestión | `192.168.2.50` – `.150` | TCP `22` | Cliente SSH (par de claves Ed25519) + Servidor SSH |
 
@@ -88,7 +88,7 @@ ssh-copy-id bchecker@10.10.10.40   # Servidor-FTP
 
 # Copiar clave pública a los servidores Intranet (desde WEB-NCC o pvexx)
 ssh-copy-id bchecker@10.10.20.10   # B-NCC
-ssh-copy-id bchecker@10.10.20.30   # LDAP-NCC
+ssh-copy-id bchecker@10.10.10.30   # LDAP-NCC
 ```
 
 ### 4.2. Configuración de Alias y Salto Bastión (`~/.ssh/config`)
@@ -111,7 +111,7 @@ Host b-ncc
     IdentityFile ~/.ssh/id_ed25519
 
 Host ldap-ncc
-    HostName 10.10.20.30
+    HostName 10.10.10.30
     User bchecker
     ProxyJump web-ncc
     IdentityFile ~/.ssh/id_ed25519

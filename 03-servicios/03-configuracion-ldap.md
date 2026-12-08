@@ -1,6 +1,6 @@
 # Configuración de Autenticación Centralizada OpenLDAP y `ppolicy` (`LDAP-NCC`)
 
-Este documento recoge la arquitectura, el despliegue, la verificación y el mantenimiento del servidor de directorio **OpenLDAP (`LDAP-NCC` — `CT 103` · `10.10.20.30`)**, la política de bloqueo automático de cuentas (**`ppolicy`**), la administración opcional mediante **LDAP Account Manager (LAM)** y su integración en el portal web **Educación Barcelona (`WEB-NCC` — `10.10.10.20`)**.
+Este documento recoge la arquitectura, el despliegue, la verificación y el mantenimiento del servidor de directorio **OpenLDAP (`LDAP-NCC` — `CT 103` · `10.10.10.30`)**, la política de bloqueo automático de cuentas (**`ppolicy`**), la administración opcional mediante **LDAP Account Manager (LAM)** y su integración en el portal web **Educación Barcelona (`WEB-NCC` — `10.10.10.20`)**.
 
 **Índice**
 
@@ -19,7 +19,7 @@ Este documento recoge la arquitectura, el despliegue, la verificación y el mant
 
 | Componente | Hostname / URL | Contenedor / Zona | Dirección IP / Puerto | Función principal |
 | :--- | :--- | :--- | :--- | :--- |
-| **Servidor de directorio** | `LDAP-NCC` | `CT 103` (Intranet `vmbr1:0`) | `10.10.20.30` (TCP `389`) | OpenLDAP (`dc=educacion,dc=local`) y módulo `ppolicy`. |
+| **Servidor de directorio** | `LDAP-NCC` | `CT 103` (Intranet `vmbr1:0`) | `10.10.10.30` (TCP `389`) | OpenLDAP (`dc=educacion,dc=local`) y módulo `ppolicy`. |
 | **Servidor web** | `WEB-NCC` (`[https://educacion.local](https://educacion.local)`) | `CT 105` (DMZ `vmbr1`) | `10.10.10.20` (TCP `443`) | Portal PHP `8.3-FPM` + Nginx con autenticación LDAP, panel de desbloqueo y CRUD. |
 | **Base de datos** | `B-NCC` | `CT 106` (Intranet `vmbr1:0`) | `10.10.20.10` (TCP `3306`) | MySQL 8.0 `bcn_educacio` (tabla `equipaments`). |
 
@@ -178,8 +178,8 @@ ldapsearch -x -D "cn=admin,dc=educacion,dc=local" -W -LLL -s base \
 ldapsearch -Y EXTERNAL -H ldapi:/// -LLL \
   -b "olcDatabase={1}mdb,cn=config" "(objectClass=olcPPolicyConfig)"
 
-# Autenticación de bchecker desde WEB-NCC hacia LDAP-NCC (10.10.20.30)
-ldapwhoami -x -H ldap://10.10.20.30 \
+# Autenticación de bchecker desde WEB-NCC hacia LDAP-NCC (10.10.10.30)
+ldapwhoami -x -H ldap://10.10.10.30 \
   -D "uid=bchecker,ou=usuarios,dc=educacion,dc=local" -w bchecker121
 ```
 
@@ -194,7 +194,7 @@ apt install -y apache2 php php-ldap php-xml php-mbstring php-zip php-gd ldap-acc
 systemctl enable --now apache2
 ```
 
-Acceso web interno en **`[http://10.10.20.30/lam](http://10.10.20.30/lam)`**, configurado con sufijo `dc=educacion,dc=local`, usuarios en `ou=usuarios,dc=educacion,dc=local` (`inetOrgPerson`, `posixAccount`, `shadowAccount`) y grupos en `ou=grupos,dc=educacion,dc=local` (`posixGroup`). Es imprescindible sustituir la contraseña maestra por defecto (`lam`) tras la instalación.
+Acceso web interno en **`[http://10.10.10.30/lam](http://10.10.10.30/lam)`**, configurado con sufijo `dc=educacion,dc=local`, usuarios en `ou=usuarios,dc=educacion,dc=local` (`inetOrgPerson`, `posixAccount`, `shadowAccount`) y grupos en `ou=grupos,dc=educacion,dc=local` (`posixGroup`). Es imprescindible sustituir la contraseña maestra por defecto (`lam`) tras la instalación.
 
 ---
 
@@ -228,7 +228,7 @@ header('Content-Type: text/html; charset=utf-8');
 // ==========================================
 $ldap_cfg = require '/etc/educacion/ldap.php';
 
-define('LDAP_URI',          'ldap://10.10.20.30:389');
+define('LDAP_URI',          'ldap://10.10.10.30:389');
 define('LDAP_USERS_OU',     'ou=usuarios,dc=educacion,dc=local');
 define('LDAP_GROUPS_OU',    'ou=grupos,dc=educacion,dc=local');
 define('LDAP_READ_DN',      $ldap_cfg['read_dn']);
@@ -385,7 +385,7 @@ systemctl start slapd
 
 | Síntoma | Causa probable | Comprobación y solución |
 | :--- | :--- | :--- |
-| El portal siempre indica «Usuario o contraseña incorrectos» | `LDAP-NCC` inaccesible desde `WEB-NCC` | Ejecutar `nc -zv 10.10.20.30 389` desde `WEB-NCC` y verificar `systemctl status slapd` en `CT 103`. |
+| El portal siempre indica «Usuario o contraseña incorrectos» | `LDAP-NCC` inaccesible desde `WEB-NCC` | Ejecutar `nc -zv 10.10.10.30 389` desde `WEB-NCC` y verificar `systemctl status slapd` en `CT 103`. |
 | Error `Call to undefined function ldap_connect()` | Falta la extensión `php-ldap` en `WEB-NCC` | Ejecutar `apt install -y php8.3-ldap && systemctl restart php8.3-fpm`. |
 | El usuario no se bloquea tras fallar 3 veces | Overlay `ppolicy` no vinculado | Ejecutar la segunda comprobación de la sección 2.4 (`olcPPolicyConfig`). |
 | El contador de intentos restantes se reinicia | Han transcurrido más de 300 s entre fallos | Comportamiento esperado por `pwdFailureCountInterval: 300`. |
@@ -395,7 +395,7 @@ systemctl start slapd
 
 ## 8. Limitaciones Conocidas y Mejoras Previstas
 
-1. **Cifrado de consultas mediante LDAPS / StartTLS:** El portal conecta mediante `ldap://10.10.20.30:389` dentro de la red interna aislada. Como mejora de seguridad futura se contempla habilitar **StartTLS** o **LDAPS (`636/tcp`)** con certificados X.509 internos.
+1. **Cifrado de consultas mediante LDAPS / StartTLS:** El portal conecta mediante `ldap://10.10.10.30:389` dentro de la red interna aislada. Como mejora de seguridad futura se contempla habilitar **StartTLS** o **LDAPS (`636/tcp`)** con certificados X.509 internos.
 2. **Cuenta de lectura dedicada con privilegios mínimos:** Sustituir el enlace de diagnóstico `cn=admin` por una cuenta de servicio específica (`cn=portal-reader,dc=educacion,dc=local`) con ACL limitadas exclusivamente a lectura de `pwdAccountLockedTime` y `pwdFailureTime`.
 3. **Endurecimiento de políticas de complejidad (`pwdCheckQuality`):** Incorporar requisitos mínimos de longitud (`pwdMinLength`) y complejidad de caracteres en `cn=default,ou=policies,dc=educacion,dc=local`.
 4. **Alta disponibilidad mediante replicación (`syncrepl`):** Configurar un nodo secundario de directorio en modo *refreshAndPersist* para eliminar el punto único de fallo.

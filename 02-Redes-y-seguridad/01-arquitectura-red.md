@@ -29,7 +29,7 @@ flowchart TB
             end
             subgraph INTRA["Intranet · vmbr1:0 · 10.10.20.0/24"]
                 B["B-NCC (CT 106)<br/>10.10.20.10"]
-                L["LDAP-NCC (CT 103)<br/>10.10.20.30"]
+                L["LDAP-NCC (CT 103)<br/>10.10.10.30"]
             end
         end
         CLI["Clientes CLI-LINUX / CLI-WIN<br/>vmbr2 · 192.168.2.0/24"]
@@ -112,7 +112,7 @@ Se retiró el router contenedorizado independiente y se centralizaron las funcio
          │                    │                      │
          ├──► 10.10.10.20     ├──► 10.10.20.10       └──► 192.168.2.50 - .150
          │    WEB-NCC (Web)   │    B-NCC (BBDD/Kuma)      CLI-LINUX / CLI-WIN
-         └──► 10.10.10.40     └──► 10.10.20.30
+         └──► 10.10.10.40     └──► 10.10.10.30
               Servidor-FTP         LDAP-NCC (LDAP)
 ```
 
@@ -226,7 +226,7 @@ address=/w-ncc/10.10.10.20
 address=/servidor-ftp/10.10.10.40
 address=/f-ncc/10.10.10.40
 address=/b-ncc/10.10.20.10
-address=/ldap-ncc/10.10.20.30
+address=/ldap-ncc/10.10.10.30
 
 # Router (rol R-NCC, implementado en pvexx): nombres R-NCC y R
 host-record=r-ncc,r,10.10.10.1,10.10.20.1,192.168.2.1
@@ -305,7 +305,7 @@ network:
           - 10.10.20.1
 ```
 
-### 4.4. Servidor de Directorio (`LDAP-NCC` — `10.10.20.30`)
+### 4.4. Servidor de Directorio (`LDAP-NCC` — `10.10.10.30`)
 
 ```yaml
 network:
@@ -314,7 +314,7 @@ network:
     eth0:
       dhcp4: no
       addresses:
-        - 10.10.20.30/24
+        - 10.10.10.30/24
       routes:
         - to: default
           via: 10.10.20.1
@@ -347,7 +347,7 @@ network:
 | ID | Hostname | Tipo | Sistema Operativo | IP | Red / Puente | Servicios | Estado |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Host** | `pvexx` | VM en IsardVDI (Proxmox VE) | Debian GNU/Linux | `10.10.10.1`, `10.10.20.1`, `192.168.2.1` | `vmbr0`, `vmbr1`, `vmbr1:0`, `vmbr2` | Router, NAT/DNAT, DNS y DHCP (`dnsmasq`), KVM/LXC | Activo |
-| **CT 103** | `LDAP-NCC` | LXC Nativo | Ubuntu Server | `10.10.20.30/24` | Intranet (`vmbr1:0`) | OpenLDAP (`slapd` + `ppolicy`) | Activo |
+| **CT 103** | `LDAP-NCC` | LXC Nativo | Ubuntu Server | `10.10.10.30/24` | Intranet (`vmbr1:0`) | OpenLDAP (`slapd` + `ppolicy`) | Activo |
 | **CT 104** | `Servidor-FTP` | LXC + Docker | Ubuntu Server | `10.10.10.40/24` | DMZ (`vmbr1`) | vsftpd (`fauria/vsftpd` - `ftp_bcn`) | Activo |
 | **CT 105** | `WEB-NCC` | LXC Nativo | Ubuntu Server | `10.10.10.20/24` | DMZ (`vmbr1`) | Nginx `1.24.0` + PHP `8.3-FPM` | Activo |
 | **CT 106** | `B-NCC` | LXC + Docker Compose | Ubuntu Server | `10.10.20.10/24` | Intranet (`vmbr1:0`) | MySQL `8.0` (`mysql_bcn_db`) + `Uptime Kuma` | Activo |
@@ -365,7 +365,7 @@ network:
 - **Función:** Autenticación centralizada de usuarios y aplicación de políticas de seguridad de contraseñas.
 - **Software:** OpenLDAP (`slapd`) con base `dc=educacion,dc=local` y *overlay* `ppolicy` (`pwdMaxFailure: 3`, `pwdLockoutDuration: 900`).
 - **Puerto:** TCP `389` (LDAP), accesible desde `WEB-NCC` y monitorizado por `Uptime Kuma`.
-- **Red:** `10.10.20.30/24` en zona Intranet (`vmbr1:0`).
+- **Red:** `10.10.10.30/24` en zona Intranet (`vmbr1:0`).
 - **Documentación:** `03-servicios/03-configuracion-ldap.md`.
 
 #### `Servidor-FTP` — Servidor de Transferencia de Archivos (CT 104)
@@ -398,6 +398,6 @@ La política de enrutamiento y cortafuegos garantiza que la subred Intranet (`10
 | Clientes (`192.168.2.0/24`) | DMZ (`10.10.10.0/24`) | TCP `80`, `443`, `21` | **Permitido:** Ruta estática inyectada por DHCP (Opción 121) vía `192.168.2.1`. |
 | Clientes (`192.168.2.0/24`) | Intranet (`10.10.20.0/24`) | TCP `3306`, `22` | **Bloqueado:** Sin ruta directa hacia Intranet (`Connection timed out` verificado). |
 | Acceso Externo / VPN (`enp2s0`) | `WEB-NCC` (`10.10.10.20`) | TCP `80`, `443` | **Permitido:** Redirección `DNAT` en `PREROUTING` con ajuste `TCPMSS`. |
-| `WEB-NCC` (`10.10.10.20`) | `B-NCC` (`10.10.20.10`) / `LDAP-NCC` (`10.10.20.30`) | TCP `3306` / `389` | **Permitido:** Enrutamiento inter-VLAN/puente interno a través de `pvexx`. |
+| `WEB-NCC` (`10.10.10.20`) | `B-NCC` (`10.10.20.10`) / `LDAP-NCC` (`10.10.10.30`) | TCP `3306` / `389` | **Permitido:** Enrutamiento inter-VLAN/puente interno a través de `pvexx`. |
 | `Servidor-FTP` (`10.10.10.40`) | `B-NCC` (`10.10.20.10`) | TCP `3306` | **Permitido:** Enrutamiento interno autorizado hacia MySQL. |
 | Todos los nodos | Internet | Todo | **Permitido:** Traducción de salida `MASQUERADE` en `vmbr0`. |

@@ -8,7 +8,7 @@ Este documento recoge la validación integral de la infraestructura desplegada s
 
 | ID Contenedor | Hostname | Rol / Servicio | Entorno de Ejecución | IP / Red | Puertos Expuestos |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **CT 103** | `LDAP-NCC` | Directorio Centralizado (`slapd` + `ppolicy`) | LXC Nativo | `10.10.20.30` (Intranet) | `389/tcp` |
+| **CT 103** | `LDAP-NCC` | Directorio Centralizado (`slapd` + `ppolicy`) | LXC Nativo | `10.10.10.30` (Intranet) | `389/tcp` |
 | **CT 104** | `Servidor-FTP` | Transferencia de Archivos (`ftp_bcn`) | LXC + Docker (`fauria/vsftpd`) | `10.10.10.10` (DMZ) | `21/tcp`, `21000-21010/tcp` |
 | **CT 105** | `WEB-NCC` | Servidor Web y Portal (`nginx` + `php8.3-fpm`) | LXC Nativo | `10.10.10.20` (DMZ) | `80/tcp`, `443/tcp` |
 | **CT 106** | `B-NCC` | Base de Datos (`mysql_bcn_db`) + Monitorización (`uptime-kuma`) | LXC + Docker Compose | `10.10.20.10` (Intranet) | `3306/tcp`, `3001/tcp` |
@@ -58,7 +58,7 @@ Este documento recoge la validación integral de la infraestructura desplegada s
 | ID | Prueba | Procedimiento / Comando Ejecutado | Resultado Esperado | Resultado Obtenido | Estado | Evidencia |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **MON-01** | Panel centralizado de estado (`Uptime Kuma`) | Acceso a `https://educacion.local:3001/dashboard/5` desplegado en `106 (B-NCC)`. | Visibilidad en tiempo real de todos los nodos críticos de DMZ e Intranet. | 5 monitores operativos en verde (`BBDD-NCC`, `educacion.local`, `FTP-NCC`, `LDAP-NCC`, `SSH-NCC`). | **OK** | `evidencias/18_monitorizacion_uptime_kuma_operativo.png` |
-| **MON-02** | Sondeo de servicios internos (BBDD y LDAP) | Comprobación TCP periódica cada 60 s contra `10.10.20.10:3306` y `10.10.20.30:389`. | Disponibilidad sostenida del `100 %` y latencia mínima en servicios backend. | `BBDD-NCC` y `LDAP-NCC` al `100 %` en estado **Funcional** con ping `< 1 ms`. | **OK** | `evidencias/18_monitorizacion_uptime_kuma_operativo.png` |
+| **MON-02** | Sondeo de servicios internos (BBDD y LDAP) | Comprobación TCP periódica cada 60 s contra `10.10.20.10:3306` y `10.10.10.30:389`. | Disponibilidad sostenida del `100 %` y latencia mínima en servicios backend. | `BBDD-NCC` y `LDAP-NCC` al `100 %` en estado **Funcional** con ping `< 1 ms`. | **OK** | `evidencias/18_monitorizacion_uptime_kuma_operativo.png` |
 | **MON-03** | Auditoría de cuentas bloqueadas en panel Admin | Inicio de sesión como `admin` en el portal web tras bloquear una cuenta LDAP. | Detección visual de cuentas bloqueadas y opción de desbloqueo inmediato. | Banner de alerta mostrando `Cuentas LDAP bloqueadas actualmente: bchecker [Desbloquear]`. | **OK** | `evidencias/10_app_admin_alerta_usuario_bloqueado.png` |
 | **MON-04** | Restablecimiento de acceso tras desbloqueo | Ejecución del desbloqueo desde el panel administrativo y nuevo login con `bchecker`. | Reactivación inmediata de la cuenta en el directorio LDAP y acceso al portal. | Acceso concedido a `bchecker` con rol `Admin` y visualización de los `2.710` equipamientos. | **OK** | `evidencias/11_app_login_tras_desbloqueo_bchecker.png` |
 | **MON-05** | Trazabilidad de tráfico entre puentes virtuales | Captura de paquetes con `tcpdump -ni any host 10.10.10.20 -c 15` en el nodo `pvexx`. | Confirmación de enrutamiento de paquetes entre `vmbr1`, `veth10511` y `vmbr2`. | Flujo bidireccional verificado sin pérdida de paquetes entre interfaces virtuales. | **OK** | `evidencias/02_proxmox_tcpdump_enrutamiento.png` |

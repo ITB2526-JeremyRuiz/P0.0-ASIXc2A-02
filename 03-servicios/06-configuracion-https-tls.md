@@ -6,7 +6,7 @@ Este documento detalla la implementación del protocolo **HTTPS (TLS 1.2 / TLS 1
 
 ## 1. Justificación de Seguridad
 
-En la arquitectura del proyecto, el portal **Educación Barcelona (`educacion.local`)** transmite credenciales de usuario hacia el directorio **OpenLDAP (`10.10.20.30`)** y gestiona registros de la base de datos **`B-NCC` (`10.10.20.10`)**. Habilitar **HTTPS** elimina el envío de contraseñas y cookies de sesión en texto plano tanto en la red local (`vmbr2`) como en el acceso remoto a través de la VPN de IsardVDI (`enp2s0`).
+En la arquitectura del proyecto, el portal **Educación Barcelona (`educacion.local`)** transmite credenciales de usuario hacia el directorio **OpenLDAP (`10.10.10.30`)** y gestiona registros de la base de datos **`B-NCC` (`10.10.20.10`)**. Habilitar **HTTPS** elimina el envío de contraseñas y cookies de sesión en texto plano tanto en la red local (`vmbr2`) como en el acceso remoto a través de la VPN de IsardVDI (`enp2s0`).
 
 | Parámetro | Configuración Aplicada |
 | :--- | :--- |
