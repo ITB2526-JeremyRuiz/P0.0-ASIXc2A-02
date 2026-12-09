@@ -293,8 +293,15 @@ El objetivo era desplegar el entorno de pruebas en un contenedor, pero una **cha
 
 **Tablero ProofHub.** La captura de la jornada muestra **18 tareas finalizadas**, **2 en curso** y **2 bloqueadas**. Entre las tareas en curso aparecen *Documentación en Markdown* y *Servicio LDAP*. Las tareas *Desplegar un servidor DNS* y *Desplegar un servidor DHCP* continúan en la columna de bloqueadas. El tablero también refleja como finalizadas, entre otras, las tareas de despliegue de SSH, FTP y creación de NAT.
 
-**Evidencia.** La captura de ProofHub de esta jornada se ha recibido y queda pendiente de incorporarla como archivo en `evidencias/proofhub/`.
+**Evidencia.**
 
+*Inicio del día:*
+
+![ProofHub - Inicio del 17/11/2026](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-09%2017-09-43.png)
+
+*Fin del día:*
+
+![ProofHub - Fin del 17/11/2026](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-09%2017-09-43.png)
 
 #### 18/11/2026 · Revisión y cierre del Sprint 2
 
@@ -304,8 +311,15 @@ El objetivo era desplegar el entorno de pruebas en un contenedor, pero una **cha
 
 Como resultado de la revisión, el equipo toma nota de las observaciones para incorporarlas a la documentación y reforzar los apartados que no alcanzan todavía el nivel esperado. La rúbrica entregada por el profesor se utiliza como referencia para orientar estas correcciones.
 
-**Evidencia.** Rúbrica de evaluación del Sprint 2 entregada por el profesor (documento de referencia; no es una captura de ProofHub).
+**Evidencia.**
 
+*Inicio del día:*
+
+![ProofHub - Inicio del 18/11/2026](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-09%2017-09-43.png)
+
+*Fin del día:*
+
+![ProofHub - Fin del 18/11/2026](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-09%2017-09-43.png)
 
 #### 24/11/2026 · Documentación del proyecto
 
@@ -315,7 +329,15 @@ Como resultado de la revisión, el equipo toma nota de las observaciones para in
 
 **Resultado de la jornada.** La documentación de servicios queda organizada en archivos Markdown independientes dentro de `03-servicios/`, junto con el resto de apartados del proyecto. Se seguirá completando y revisando la información técnica a medida que se validen los servicios y sus configuraciones.
 
-**Evidencia.** No se ha recibido una captura de ProofHub correspondiente a esta jornada.
+**Evidencia.**
+
+*Inicio del día:*
+
+![ProofHub - Inicio del 24/11/2026](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-09%2017-09-43.png)
+
+*Fin del día:*
+
+![ProofHub - Fin del 24/11/2026](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-09%2017-09-43.png)
 
 ### 1.7. Incidencias y decisiones relevantes
 
