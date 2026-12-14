@@ -333,11 +333,11 @@ Como resultado de la revisión, el equipo toma nota de las observaciones para in
 
 *Inicio del día:*
 
-![ProofHub - Inicio del 24/11/2026](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-09%2017-09-43.png)
+[![ProofHub - 17/11/2026](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-09%2016-34-52.png)](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-09%2016-34-52.png)
 
 *Fin del día:*
 
-![ProofHub - Fin del 24/11/2026](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-09%2017-09-43.png)
+[![ProofHub - 17/11/2026](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-09%2016-34-52.png)](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-09%2016-34-52.png)
 
 ### 1.7. Incidencias y decisiones relevantes
 
