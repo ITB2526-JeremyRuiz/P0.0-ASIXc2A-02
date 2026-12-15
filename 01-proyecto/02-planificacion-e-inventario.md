@@ -338,6 +338,78 @@ Como resultado de la revisión, el equipo toma nota de las observaciones para in
 
 [![ProofHub - 17/11/2026](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-09%2016-34-52.png)](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-09%2016-34-52.png)
 
+#### 25/11/2026 · Sprint 3
+
+**Inicio.** Una vez cerrado el Sprint 2 y tras la jornada de documentación del 24/11, se retoma el tablero con 15 tareas en *To Do*, 2 en *in progress*, 1 en *In review*, 2 en *Done* y 19 en *Finalizadas*. Las dos tareas en curso son la configuración de HTTPS-TLS y su documentación, ambas con vencimiento ese mismo día, por lo que el objetivo es avanzar en ellas.
+
+**Fin.** El tablero queda igual que al comenzar. La configuración de HTTPS-TLS y su documentación siguen en *in progress* y el contador de *Finalizadas* se mantiene en 19, de modo que no consta que se cerrara ninguna tarea durante la jornada.
+
+**Tablero ProofHub.** En *To Do* hay 15 tareas, entre ellas la instalación y configuración de Kuma, Documentación Juego de Pruebas, Desarrollo Manual de PRL y Documentación Planificación, que corresponden a los entregables previstos para el Sprint 3 (ver 1.2). La columna *Pendents de Revisió (Review)* está vacía y no se ven tareas bloqueadas. *In review* contiene Documentación en Markdown (vencimiento 27 de octubre), que el 17/11 figuraba todavía en curso. En *Done* aparecen Desplegar un servidor DNS y Desplegar un servidor DCHP, que ya no están como bloqueadas. Esto concuerda con el traslado del enrutamiento, DNS y DHCP a Proxmox registrado el 10/11 y con el cambio de estado que el apartado 1.3 dejaba pendiente. Entre las 19 finalizadas se distinguen Desarrollo PHP, Crear una Intranet, SSH en clientes y Desplegar un servidor SSH.
+
+**Evidencia.**
+
+*Inicio:*
+
+[![ProofHub - Inicio](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-40-38.png)](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-40-38.png)
+
+*Fin:*
+
+[![ProofHub - Fin](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-40-38.png)](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-40-38.png)
+
+#### 01/12/2026 · Sprint 3
+
+**Inicio.** La jornada empieza con el tablero tal y como quedó el 25 de noviembre: 15 tareas pendientes, dos en curso (HTTPS-TLS y su documentación) y 19 finalizadas. El objetivo es continuar con HTTPS-TLS y empezar a documentar los servicios ya desplegados.
+
+**Fin.** No se finaliza ninguna tarea y *Finalizadas* sigue en 19. El cambio relevante es que Documentación servidor BBDD pasa a *in progress*, con lo que las tareas en curso aumentan de dos a tres. Esta tarea corresponde al servidor `B-NCC`, cuya configuración se recoge en [05-configuracion-servidor-BBDD.md](../03-servicios/05-configuracion-servidor-BBDD.md). La configuración de HTTPS-TLS y su documentación continúan abiertas.
+
+**Tablero ProofHub.** *To Do* mantiene 15 tareas, entre ellas Desarrollo Manual Clientes, Documentación Arquitectura de Red, Documentación análisis y justificación (vencimiento 9 de diciembre) y Documentación uptime-kuma. En *in progress* están ahora Configuración HTTPS-TLS, su documentación y Documentación servidor BBDD, esta última con vencimiento el 25 de noviembre, ya superado. *Pendents de Revisió (Review)* sigue vacía y *In review*, *Done* y *Finalizadas* no cambian respecto a la jornada anterior.
+
+**Evidencia.**
+
+*Inicio:*
+
+[![ProofHub - Inicio](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-40-38.png)](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-40-38.png)
+
+*Fin:*
+
+[![ProofHub - Fin](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-00.png)](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-00.png)
+
+#### 02/12/2026 · Sprint 3
+
+**Inicio.** El tablero presenta 15 tareas pendientes, tres en curso (Configuración HTTPS-TLS, su documentación y Documentación servidor BBDD) y 19 finalizadas. El objetivo es cerrar esas tres tareas y empezar con la monitorización mediante Uptime Kuma.
+
+**Fin.** Se finalizan las tres tareas que estaban en curso y *Finalizadas* pasa de 19 a 22. Con ello queda cerrada la documentación del servidor de base de datos. A cambio, la instalación y configuración de Kuma y su documentación pasan de *To Do* a *in progress*. *To Do* baja de 15 a 12, una reducción de tres tareas de la que las capturas permiten identificar únicamente las dos de Kuma.
+
+**Tablero ProofHub.** En *To Do* quedan 12 tareas, entre ellas Documentación configuración LDAP, Implementación de mapa web, Documentación servidor web y Documentación servidor FTP, todas con vencimiento el 25 de noviembre. En *in progress* solo permanecen las dos tareas de Kuma. Entre las finalizadas son visibles Documentación servidor BBDD y Documentación configuración HTTPS-TLS. Configuración HTTPS-TLS no aparece en la zona visible, pero deja de figurar en curso y el contador es coherente con su cierre. *In review* (Documentación en Markdown), *Done* (servidores DNS y DHCP) y *Pendents de Revisió (Review)* (vacía) no cambian.
+
+**Evidencia.**
+
+*Inicio:*
+
+[![ProofHub - Inicio](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-00.png)](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-00.png)
+
+*Fin:*
+
+[![ProofHub - Fin](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-30.png)](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-30.png)
+
+#### 09/12/2026 · Sprint 3
+
+**Inicio.** El tablero muestra 12 tareas pendientes, dos en curso (instalación y configuración de Kuma, y su documentación) y 22 finalizadas. El objetivo es completar el despliegue de Uptime Kuma y dejar documentado su funcionamiento.
+
+**Fin.** Se finalizan las dos tareas de Kuma, por lo que *Finalizadas* pasa de 22 a 24 y la columna *in progress* queda vacía. *To Do* se mantiene en 12 tareas, sin nuevas incorporaciones a curso durante la jornada.
+
+**Tablero ProofHub.** *To Do* conserva 12 tareas, entre ellas Documentación configuración LDAP, Implementación de mapa web, Documentación servidor web y Documentación servidor FTP, con vencimiento el 25 de noviembre. Para los servicios de LDAP, web y FTP ya existen archivos en el repositorio ([03-configuracion-ldap.md](../03-servicios/03-configuracion-ldap.md), [01-configuracion-servidor-web.md](../03-servicios/01-configuracion-servidor-web.md) y [02-configuracion-servidor-ftp.md](../03-servicios/02-configuracion-servidor-ftp.md)), de modo que esas tarjetas siguen abiertas en el tablero pese a contar con documentación. Las tareas con vencimiento el 9 de diciembre vistas en capturas anteriores no aparecen en la zona visible de esta. *In progress* y *Pendents de Revisió (Review)* están vacías, *In review* mantiene Documentación en Markdown y *Done* los servidores DNS y DHCP. Entre las 24 finalizadas se distinguen la instalación y configuración de Kuma, Documentación uptime-kuma, Desarrollo PHP y Crear una Intranet.
+
+**Evidencia.**
+
+*Inicio:*
+
+[![ProofHub - Inicio](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-30.png)](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-30.png)
+
+*Fin:*
+
+[![ProofHub - Fin](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-39.png)](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-39.png)
+
 ### 1.7. Incidencias y decisiones relevantes
 
 | Fecha | Incidencia o decisión | Causa | Resolución | Impacto |
