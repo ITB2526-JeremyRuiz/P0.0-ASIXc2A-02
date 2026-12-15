@@ -124,7 +124,7 @@ Registro sesión por sesión del trabajo de **Ivan y Jeremy**, con la **captura 
 | 25/11/2026 | 3 | Continuación de la configuración de HTTPS-TLS y de su documentación. | _completar_ | [Inicio](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-40-38.png) · [Fin](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-40-38.png) |
 | 01/12/2026 | 3 | Inicio de la documentación del servidor de base de datos, en paralelo a HTTPS-TLS. | _completar_ | [Inicio](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-40-38.png) · [Fin](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-00.png) |
 | 02/12/2026 | 3 | Cierre de HTTPS-TLS y de la documentación de la base de datos; inicio de Uptime Kuma. | _completar_ | [Inicio](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-00.png) · [Fin](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-30.png) |
-| 09/12/2026 | 3 | Cierre de la instalación de Uptime Kuma y de su documentación. | _completar_ | [Inicio](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-30.png) · [Fin](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-39.png) |
+| 09/12/2026 | 3 | Cierre de la instalación de Uptime Kuma y de su documentación. | \_completar\_ | [Inicio](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-30.png) · [Fin](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-43-56.png) |
 
 **Registro diario**
 
