@@ -398,7 +398,7 @@ Como resultado de la revisión, el equipo toma nota de las observaciones para in
 
 **Inicio.** El objetivo de la última sesión del Sprint 3 es completar el despliegue y la documentación de Uptime Kuma, además de revisar y cerrar las tareas documentales y técnicas pendientes del proyecto (servidor web, FTP, LDAP, mapa web y juego de pruebas).
 
-**Fin.** e finaliza la configuración de Uptime Kuma y su guía de uso, y se completan los documentos técnicos en Markdown del repositorio (01-configuracion-servidor-web.md, 02-configuracion-servidor-ftp.md, 03-configuracion-ldap.md), la integración del mapa web y el juego de pruebas. Se revisan todas las tarjetas restantes del tablero para verificar que los entregables estén subidos y cerrados.
+**Fin.** Hemos finalizado la configuración de Uptime Kuma y su guía de uso, y se completan los documentos técnicos en Markdown del repositorio (01-configuracion-servidor-web.md, 02-configuracion-servidor-ftp.md, 03-configuracion-ldap.md), la integración del mapa web y el juego de pruebas. Se revisan todas las tarjetas restantes del tablero para verificar que los entregables estén subidos y cerrados.
 
 
 **Evidencia.**
