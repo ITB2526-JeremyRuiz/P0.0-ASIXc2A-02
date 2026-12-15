@@ -381,7 +381,7 @@ Como resultado de la revisión, el equipo toma nota de las observaciones para in
 
 **Inicio.** Se plantea la sesión con el objetivo de cerrar las tres tareas que quedaron en curso en la jornada anterior (HTTPS-TLS, su documentación y la del servidor de base de datos) y comenzar con el despliegue del sistema de monitorización mediante Uptime Kuma.
 
-**Fin.** HeMOS finalizaDO y validaDO tanto la configuración de HTTPS-TLS como la documentación técnica de ambos servicios, pasando las tres tarjetas a Finalizadas. A continuación, se inicia la instalación y configuración de Uptime Kuma junto con su documentación correspondiente.
+**Fin.** Hemos finalizado y validado tanto la configuración de HTTPS-TLS como la documentación técnica de ambos servicios, pasando las tres tarjetas a Finalizadas. A continuación, se inicia la instalación y configuración de Uptime Kuma junto con su documentación correspondiente.
 
 
 **Evidencia.**
