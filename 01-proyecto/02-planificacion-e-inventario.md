@@ -409,7 +409,7 @@ Como resultado de la revisión, el equipo toma nota de las observaciones para in
 
 *Fin:*
 
-[![ProofHub - Fin](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-39.png)](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-41-39.png)
+[![ProofHub - 17/11/2026](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-43-51.png)](evidencias/proofhub/Captura%20de%20pantalla%20de%202026-12-14%2019-43-51.png)
 
 ### 1.7. Incidencias y decisiones relevantes
 
